@@ -1,5 +1,5 @@
 import { Node, getNode } from './graph';
-import { getAppBaseUrl } from './qr-generator';
+import { getAppBaseUrl, normalizeBaseUrl } from './qr-generator';
 
 export type QrVerificationStatus =
   | 'MATCH'
@@ -95,14 +95,15 @@ export function parseQrPayload(raw: string, defaultOrigin = 'http://localhost:30
 export function buildQrSignageUrl(
   nodeId: string,
   type: 'gate' | 'checkpoint' | 'destination',
-  baseUrl = getAppBaseUrl()
+  baseUrl?: string
 ): string {
+  const base = normalizeBaseUrl(baseUrl || getAppBaseUrl());
   const cleanId = encodeURIComponent(nodeId.trim());
   if (type === 'gate' || type === 'checkpoint') {
-    return `${baseUrl}/?node=${cleanId}`;
+    return `${base}/?node=${cleanId}`;
   }
   // Destination room QR: encodes both target and current node
-  return `${baseUrl}/verify?target=${cleanId}&node=${cleanId}`;
+  return `${base}/verify?target=${cleanId}&node=${cleanId}`;
 }
 
 /**

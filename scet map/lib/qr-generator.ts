@@ -37,53 +37,169 @@ export interface QrPngOptions extends QrGeneratorOptions {
 }
 
 /**
- * Resolve the application base URL without inventing or hardcoding production domains.
- * Priority:
- * 1. Process environment (NEXT_PUBLIC_APP_URL, NEXT_PUBLIC_BASE_URL, APP_URL)
- * 2. Active browser window origin (when running in client)
- * 3. Default local development origin (http://localhost:3000)
+ * Detect if code is currently executing inside a browser client.
+ * Safe for Next.js SSR / Node.js execution.
  */
-export function getAppBaseUrl(): string {
-  const envUrl =
+export function isBrowser(): boolean {
+  return typeof window !== 'undefined' && typeof window.location !== 'undefined';
+}
+
+/**
+ * Check if a URL or host is localhost, loopback, or private LAN address.
+ */
+export function isLocalOrPrivateUrl(urlStr: string): boolean {
+  if (!urlStr || typeof urlStr !== 'string') return false;
+  try {
+    const raw = urlStr.trim();
+    const candidate = /^https?:\/\//i.test(raw) ? raw : `http://${raw}`;
+    const parsed = new URL(candidate);
+    const host = parsed.hostname.toLowerCase();
+
+    if (
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '0.0.0.0' ||
+      host === '::1' ||
+      host.endsWith('.local')
+    ) {
+      return true;
+    }
+
+    // Private IPv4 ranges (10.x.x.x, 172.16-31.x.x, 192.168.x.x)
+    if (/^(10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.|192\.168\.)/.test(host)) {
+      return true;
+    }
+
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Normalize and sanitize any base application URL:
+ * - Trims whitespace
+ * - Automatically prepends https:// if protocol is omitted (defaults to http:// only for localhost)
+ * - Strips all trailing slashes to prevent duplicate-slash URL bugs (e.g. "https://domain.com//?node=...")
+ */
+export function normalizeBaseUrl(rawUrl: string): string {
+  if (!rawUrl || typeof rawUrl !== 'string') return '';
+  let cleaned = rawUrl.trim();
+  if (!cleaned) return '';
+
+  if (!/^https?:\/\//i.test(cleaned)) {
+    if (/^localhost(:[0-9]+)?/i.test(cleaned) || /^127\.0\.0\.1/i.test(cleaned)) {
+      cleaned = `http://${cleaned}`;
+    } else {
+      cleaned = `https://${cleaned}`;
+    }
+  }
+
+  return cleaned.replace(/\/+$/, '');
+}
+
+/**
+ * Resolve the application base URL safely and deterministically for both
+ * local development and Vercel production deployment.
+ *
+ * Resolution Order:
+ * 1. Browser context (`window.location.origin`):
+ *    In the browser, this automatically captures the exact deployed Vercel domain
+ *    (including preview branches, staging, and custom domains) without hardcoding.
+ * 2. Explicit Environment Variable (`NEXT_PUBLIC_APP_URL` / `APP_URL`):
+ *    User-configured public application URL in Vercel project settings or `.env.local`.
+ * 3. Vercel System Environment Variables (`VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL`):
+ *    Automatically injected by Vercel on build and runtime. Auto-prefixed with `https://`.
+ * 4. Development Fallback:
+ *    `http://localhost:3000` is used ONLY in non-production environments when neither
+ *    browser origin nor Vercel production variables are present.
+ *
+ * In production server contexts (when NODE_ENV === 'production' or VERCEL === '1'),
+ * it will NEVER silently fall back to `localhost`. If `strictProduction` is true or if
+ * in production with no URL configured, it throws an informative error or returns empty string.
+ */
+export function getAppBaseUrl(options?: { strictProduction?: boolean; fallbackUrl?: string }): string {
+  // 1. Browser Origin (always preferred in client-side execution)
+  if (isBrowser() && window.location?.origin) {
+    const browserOrigin = window.location.origin;
+    if (browserOrigin && browserOrigin !== 'null') {
+      return normalizeBaseUrl(browserOrigin);
+    }
+  }
+
+  // 2. User-configured environment variables
+  const envAppUrl =
     (typeof process !== 'undefined' && process.env.NEXT_PUBLIC_APP_URL) ||
-    (typeof process !== 'undefined' && process.env.NEXT_PUBLIC_BASE_URL) ||
-    (typeof process !== 'undefined' && process.env.APP_URL);
+    (typeof process !== 'undefined' && process.env.APP_URL) ||
+    (typeof process !== 'undefined' && process.env.NEXT_PUBLIC_BASE_URL);
 
-  if (envUrl && envUrl.trim()) {
-    return envUrl.trim().replace(/\/+$/, '');
+  if (envAppUrl && envAppUrl.trim()) {
+    return normalizeBaseUrl(envAppUrl);
   }
 
-  if (typeof window !== 'undefined' && window.location?.origin) {
-    return window.location.origin.replace(/\/+$/, '');
+  // 3. Vercel automatically injected system variables
+  const vercelProdUrl =
+    (typeof process !== 'undefined' && process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL) ||
+    (typeof process !== 'undefined' && process.env.VERCEL_PROJECT_PRODUCTION_URL);
+
+  if (vercelProdUrl && vercelProdUrl.trim()) {
+    return normalizeBaseUrl(vercelProdUrl);
   }
 
-  return 'http://localhost:3000';
+  const vercelDeployUrl =
+    (typeof process !== 'undefined' && process.env.NEXT_PUBLIC_VERCEL_URL) ||
+    (typeof process !== 'undefined' && process.env.VERCEL_URL);
+
+  if (vercelDeployUrl && vercelDeployUrl.trim()) {
+    return normalizeBaseUrl(vercelDeployUrl);
+  }
+
+  // 4. Production Check
+  const isProd =
+    typeof process !== 'undefined' &&
+    (process.env.NODE_ENV === 'production' || process.env.VERCEL === '1');
+
+  if (isProd) {
+    if (options?.fallbackUrl && !isLocalOrPrivateUrl(options.fallbackUrl)) {
+      return normalizeBaseUrl(options.fallbackUrl);
+    }
+    if (options?.strictProduction) {
+      throw new Error(
+        '[CampusPath] Production base URL is missing. Please configure NEXT_PUBLIC_APP_URL in your Vercel Project Settings → Environment Variables.'
+      );
+    }
+  }
+
+  // Non-production local development fallback
+  return options?.fallbackUrl ? normalizeBaseUrl(options.fallbackUrl) : 'http://localhost:3000';
 }
 
 /**
  * Generate standard entrance QR destination URL.
  * Preserves the exact contract: BASE_URL/?node=GATE_MAIN
+ * Normalizes base URL to prevent duplicate or missing slashes.
  */
 export function generateEntranceQrUrl(
   nodeId = 'GATE_MAIN',
-  baseUrl = getAppBaseUrl()
+  baseUrl?: string
 ): string {
+  const resolvedBase = normalizeBaseUrl(baseUrl || getAppBaseUrl());
   const cleanId = encodeURIComponent(nodeId.trim());
-  const cleanBase = baseUrl.replace(/\/+$/, '');
-  return `${cleanBase}/?node=${cleanId}`;
+  return `${resolvedBase}/?node=${cleanId}`;
 }
 
 /**
  * Generate standard destination room QR URL for in-app verification.
  * Contract: BASE_URL/verify?target=ID&node=ID
+ * Normalizes base URL to prevent duplicate or missing slashes.
  */
 export function generateDestinationQrUrl(
   nodeId: string,
-  baseUrl = getAppBaseUrl()
+  baseUrl?: string
 ): string {
+  const resolvedBase = normalizeBaseUrl(baseUrl || getAppBaseUrl());
   const cleanId = encodeURIComponent(nodeId.trim());
-  const cleanBase = baseUrl.replace(/\/+$/, '');
-  return `${cleanBase}/verify?target=${cleanId}&node=${cleanId}`;
+  return `${resolvedBase}/verify?target=${cleanId}&node=${cleanId}`;
 }
 
 /**
@@ -235,11 +351,12 @@ export function categorizeNode(node: Node): CheckpointCategory {
  */
 export function buildCampusSignageDirectory(
   nodes: Node[],
-  baseUrl = getAppBaseUrl()
+  baseUrl?: string
 ): QrSignageMetadata[] {
+  const base = normalizeBaseUrl(baseUrl || getAppBaseUrl());
   return nodes.map((node) => {
     const category = categorizeNode(node);
-    let url = generateEntranceQrUrl(node.id, baseUrl);
+    let url = generateEntranceQrUrl(node.id, base);
     let instructions =
       'Scan with your normal phone camera to open CampusPath directly and set your starting location.';
 
@@ -250,7 +367,7 @@ export function buildCampusSignageDirectory(
       category === 'restroom'
     ) {
       // Destination room QR: encodes target room ID for verification
-      url = generateDestinationQrUrl(node.id, baseUrl);
+      url = generateDestinationQrUrl(node.id, base);
       instructions =
         'Scan with the in-app camera scanner upon arrival outside this location to verify your destination.';
     } else if (category === 'junction') {

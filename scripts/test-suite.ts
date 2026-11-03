@@ -20,6 +20,8 @@ import {
   generateEntranceQrUrl,
   generateDestinationQrUrl,
   getAppBaseUrl,
+  normalizeBaseUrl,
+  isLocalOrPrivateUrl,
 } from '../lib/qr-generator';
 
 let passed = 0;
@@ -451,6 +453,94 @@ async function runAllTests() {
     }
   }
   assert(allDecoded, 'Multiple campus checkpoint QR images decode with 100% fidelity using jsQR');
+
+  // ==========================================================================
+  // [Suite 9: Production Base URL Resolution & Vercel HTTPS Deployment Safety]
+  // ==========================================================================
+  console.log('\n[Suite 9: Production Base URL Resolution & Vercel HTTPS Deployment Safety]');
+
+  // Test 9.1: URL normalization removes trailing slashes
+  const normWithSlash = normalizeBaseUrl('https://scet-map.vercel.app/');
+  assert(normWithSlash === 'https://scet-map.vercel.app', `Trailing slash stripped: ${normWithSlash}`);
+
+  // Test 9.2: Protocol auto-prefixed with https:// if omitted
+  const normBare = normalizeBaseUrl('scet-map.vercel.app');
+  assert(normBare === 'https://scet-map.vercel.app', `Protocol auto-prefixed with https://: ${normBare}`);
+
+  // Test 9.3: Localhost without protocol defaults to http://
+  const normLocal = normalizeBaseUrl('localhost:3000');
+  assert(normLocal === 'http://localhost:3000', `Localhost defaults to http://: ${normLocal}`);
+
+  // Test 9.4: isLocalOrPrivateUrl identifies loopback, localhost, and private IPs
+  assert(isLocalOrPrivateUrl('http://localhost:3000'), 'Identifies localhost:3000 as local');
+  assert(isLocalOrPrivateUrl('http://127.0.0.1:3000'), 'Identifies 127.0.0.1 as local');
+  assert(isLocalOrPrivateUrl('http://192.168.1.50:3000'), 'Identifies 192.168.x.x as private LAN');
+  assert(isLocalOrPrivateUrl('http://10.0.0.5:3000'), 'Identifies 10.x.x.x as private LAN');
+  assert(isLocalOrPrivateUrl('http://172.20.143.240:3000'), 'Identifies 172.20.x.x as private LAN');
+
+  // Test 9.5: isLocalOrPrivateUrl rejects public production HTTPS domain
+  assert(!isLocalOrPrivateUrl('https://scet-map.vercel.app'), 'Identifies https://scet-map.vercel.app as public production domain');
+  assert(!isLocalOrPrivateUrl('https://campuspath.scet.edu'), 'Identifies https://campuspath.scet.edu as public production domain');
+
+  // Test 9.6: Environment variable NEXT_PUBLIC_APP_URL precedence
+  const originalEnv = process.env.NEXT_PUBLIC_APP_URL;
+  const originalNodeEnv = process.env.NODE_ENV;
+  try {
+    process.env.NEXT_PUBLIC_APP_URL = 'https://custom-campus.vercel.app/';
+    const resolvedEnv = getAppBaseUrl();
+    assert(resolvedEnv === 'https://custom-campus.vercel.app', `getAppBaseUrl resolves NEXT_PUBLIC_APP_URL without trailing slash: ${resolvedEnv}`);
+
+    // Test 9.7: Vercel system production URL detection
+    delete process.env.NEXT_PUBLIC_APP_URL;
+    process.env.VERCEL_PROJECT_PRODUCTION_URL = 'scet-indoor-nav.vercel.app';
+    const resolvedVercel = getAppBaseUrl();
+    assert(resolvedVercel === 'https://scet-indoor-nav.vercel.app', `getAppBaseUrl resolves VERCEL_PROJECT_PRODUCTION_URL: ${resolvedVercel}`);
+
+    // Test 9.8: Production strict check throws if no production URL configured
+    delete process.env.VERCEL_PROJECT_PRODUCTION_URL;
+    delete process.env.VERCEL_URL;
+    (process.env as Record<string, string | undefined>).NODE_ENV = 'production';
+    let threwInProd = false;
+    try {
+      getAppBaseUrl({ strictProduction: true });
+    } catch {
+      threwInProd = true;
+    }
+    assert(threwInProd, 'getAppBaseUrl throws in strict production mode if URL is unconfigured (never silently returns localhost)');
+  } finally {
+    if (originalEnv) process.env.NEXT_PUBLIC_APP_URL = originalEnv;
+    else delete process.env.NEXT_PUBLIC_APP_URL;
+    (process.env as Record<string, string | undefined>).NODE_ENV = originalNodeEnv;
+    delete process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  }
+
+  // Test 9.9: Main Gate URL format on deployed Vercel domain
+  const prodGateUrl = generateEntranceQrUrl('GATE', 'https://scet-map.vercel.app');
+  assert(prodGateUrl === 'https://scet-map.vercel.app/?node=GATE', `Production Main Gate URL matches contract: ${prodGateUrl}`);
+
+  // Test 9.10: Ground Junction URL format on deployed Vercel domain
+  const prodJunctionUrl = generateEntranceQrUrl('G_J1', 'https://scet-map.vercel.app');
+  assert(prodJunctionUrl === 'https://scet-map.vercel.app/?node=G_J1', `Production Junction URL matches contract: ${prodJunctionUrl}`);
+
+  // Test 9.11: Classroom Verification URL format on deployed Vercel domain
+  const prodRoomUrl = generateDestinationQrUrl('G_F16', 'https://scet-map.vercel.app');
+  assert(
+    prodRoomUrl === 'https://scet-map.vercel.app/verify?target=G_F16&node=G_F16',
+    `Production Classroom Verification URL matches contract: ${prodRoomUrl}`
+  );
+
+  // Test 9.12: Real image decode of production QR contains ZERO localhost and matches exact HTTPS URL
+  const prodPngBuf = await generateQrPngBuffer(prodGateUrl, { errorCorrectionLevel: 'M', margin: 4, width: 600 });
+  const decodedProdGate = await decodeQrFromPngBuffer(prodPngBuf);
+  assert(decodedProdGate !== null, 'Production QR PNG image decoded by jsQR');
+  assert(decodedProdGate?.data === prodGateUrl, `Decoded production QR matches exact HTTPS URL: ${decodedProdGate?.data}`);
+  assert(!decodedProdGate?.data.includes('localhost'), 'Decoded production QR contains NO localhost reference');
+
+  // Test 9.13: Real image decode of production classroom verification QR
+  const prodRoomPngBuf = await generateQrPngBuffer(prodRoomUrl, { errorCorrectionLevel: 'M', margin: 4, width: 600 });
+  const decodedProdRoom = await decodeQrFromPngBuffer(prodRoomPngBuf);
+  assert(decodedProdRoom?.data === prodRoomUrl, `Decoded classroom verification QR matches exact target & node params: ${decodedProdRoom?.data}`);
+  assert(!decodedProdRoom?.data.includes('localhost'), 'Decoded classroom verification QR contains NO localhost reference');
 
   // Summary
   console.log('\n====================================================');

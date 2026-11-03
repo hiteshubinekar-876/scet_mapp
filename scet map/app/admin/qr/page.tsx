@@ -7,26 +7,40 @@ import {
   buildCampusSignageDirectory,
   generateQrSvg,
   getAppBaseUrl,
+  normalizeBaseUrl,
+  isLocalOrPrivateUrl,
   CheckpointCategory,
 } from '../../../lib/qr-generator';
 
 export default function QrManagementPage() {
-  const [baseUrl, setBaseUrl] = useState(getAppBaseUrl());
+  const [baseUrl, setBaseUrl] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<CheckpointCategory | 'all'>('all');
   const [selectedFloor, setSelectedFloor] = useState<number | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Set default baseUrl to window.location.origin when mounted in browser
+  // Automatically detect and default to active browser origin on mount (e.g. https://your-domain.vercel.app)
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      setBaseUrl(window.location.origin);
+    if (typeof window !== 'undefined' && window.location?.origin) {
+      const liveOrigin = window.location.origin;
+      setBaseUrl((prev) => (prev.trim() ? prev : liveOrigin));
     }
   }, []);
 
-  const directory = useMemo(() => {
-    return buildCampusSignageDirectory(nodes, baseUrl.trim() || 'https://campuspath.edu');
+  const effectiveBaseUrl = useMemo(() => {
+    if (baseUrl.trim()) {
+      return normalizeBaseUrl(baseUrl);
+    }
+    return getAppBaseUrl();
   }, [baseUrl]);
+
+  const isLocal = useMemo(() => {
+    return isLocalOrPrivateUrl(effectiveBaseUrl);
+  }, [effectiveBaseUrl]);
+
+  const directory = useMemo(() => {
+    return buildCampusSignageDirectory(nodes, effectiveBaseUrl);
+  }, [effectiveBaseUrl]);
 
   const filteredDirectory = useMemo(() => {
     return directory.filter((item) => {
@@ -85,6 +99,36 @@ export default function QrManagementPage() {
         </div>
       </header>
 
+      {/* Production / Local Domain Status Alert */}
+      <section className="card-panel no-print" style={{
+        marginBottom: '16px',
+        backgroundColor: isLocal ? 'var(--color-warning-bg)' : 'var(--color-success-bg)',
+        borderColor: isLocal ? 'var(--color-warning-border)' : 'var(--color-success-border)',
+        padding: '14px 18px',
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <span style={{ fontSize: '24px' }} aria-hidden="true">
+            {isLocal ? '⚠️' : '✅'}
+          </span>
+          <div>
+            <div style={{
+              fontSize: '13px',
+              fontWeight: 800,
+              color: isLocal ? 'var(--color-warning-dark)' : 'var(--color-success-dark)',
+            }}>
+              {isLocal
+                ? `Local Development Host Detected (${effectiveBaseUrl})`
+                : `Production HTTPS Domain Active (${effectiveBaseUrl})`}
+            </div>
+            <div style={{ fontSize: '12px', color: isLocal ? '#92400e' : '#065f46', marginTop: '2px', lineHeight: 1.4 }}>
+              {isLocal
+                ? 'QR codes generated with localhost will only open on this computer. For scanning on physical mobile phones, enter your deployed Vercel domain (e.g. https://your-project.vercel.app) or local Wi-Fi IP in the URL field below.'
+                : 'All 24 QR codes below encode verified HTTPS URLs for your live Vercel deployment. They are ready to be scanned with any phone camera or printed for on-campus signage.'}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Configuration & Filter Bar */}
       <section className="card-panel no-print" style={{ marginBottom: '24px' }}>
         <div className="card-title-row">
@@ -96,9 +140,28 @@ export default function QrManagementPage() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px', marginTop: '12px' }}>
           <div>
-            <label htmlFor="domain-input" style={{ fontSize: '11px', fontWeight: 800, color: 'var(--color-brand-navy)', textTransform: 'uppercase' }}>
-              Base Application URL:
-            </label>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <label htmlFor="domain-input" style={{ fontSize: '11px', fontWeight: 800, color: 'var(--color-brand-navy)', textTransform: 'uppercase' }}>
+                Base Application URL:
+              </label>
+              {typeof window !== 'undefined' && window.location?.origin && baseUrl !== window.location.origin && (
+                <button
+                  type="button"
+                  onClick={() => setBaseUrl(window.location.origin)}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: 'var(--color-primary)',
+                    fontSize: '10px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    textDecoration: 'underline',
+                  }}
+                >
+                  Reset to Live Origin
+                </button>
+              )}
+            </div>
             <input
               id="domain-input"
               type="text"
@@ -106,7 +169,7 @@ export default function QrManagementPage() {
               style={{ marginTop: '6px', padding: '8px 12px', fontSize: '13px' }}
               value={baseUrl}
               onChange={(e) => setBaseUrl(e.target.value)}
-              placeholder="http://localhost:3000"
+              placeholder="https://your-deployed-domain.vercel.app"
             />
           </div>
 

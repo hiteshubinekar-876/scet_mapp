@@ -6,19 +6,26 @@ import {
   decodeQrFromPngBuffer,
   generateEntranceQrUrl,
   getAppBaseUrl,
+  normalizeBaseUrl,
+  isLocalOrPrivateUrl,
 } from '../lib/qr-generator';
 
 async function main() {
   const publicDir = path.join(process.cwd(), 'public');
   fs.mkdirSync(publicDir, { recursive: true });
 
-  const appBaseUrl = getAppBaseUrl();
-  const urlLocal = generateEntranceQrUrl('GATE_MAIN', appBaseUrl);
-  const urlProd = generateEntranceQrUrl('GATE_MAIN', 'https://campuspath.edu');
+  const customProdUrl = process.argv[2] || process.env.NEXT_PUBLIC_APP_URL || 'https://campuspath.vercel.app';
+  const prodBase = normalizeBaseUrl(customProdUrl);
+  const localBase = getAppBaseUrl({ fallbackUrl: 'http://localhost:3000' });
 
-  console.log(`Generating entrance QR codes for:`);
-  console.log(` - Local/Configured URL: ${urlLocal}`);
-  console.log(` - Production URL:       ${urlProd}\n`);
+  const urlLocal = generateEntranceQrUrl('GATE_MAIN', localBase);
+  const urlProd = generateEntranceQrUrl('GATE_MAIN', prodBase);
+
+  console.log(`====================================================`);
+  console.log(` Generating Entrance QR Assets:`);
+  console.log(` - Local Development URL: ${urlLocal}`);
+  console.log(` - Production URL:        ${urlProd}`);
+  console.log(`====================================================\n`);
 
   // 1. Generate Local / Configured Entrance QR
   const svgLocal = generateQrSvg(urlLocal, { errorCorrectionLevel: 'M', margin: 4 });
@@ -59,6 +66,10 @@ async function main() {
   } else {
     console.error(` ✗ FAIL: Production QR failed to decode! Decoded: ${decodedProd?.data}`);
     process.exit(1);
+  }
+
+  if (isLocalOrPrivateUrl(urlProd)) {
+    console.warn(` ⚠ Warning: Production URL is currently a local/private host: ${urlProd}`);
   }
 
   console.log('\nAll entrance QR codes (SVG & 600x600 PNG) generated and verified in ./public/');

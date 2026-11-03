@@ -7,21 +7,36 @@ import {
   generateQrPngBuffer,
   decodeQrFromPngBuffer,
   getAppBaseUrl,
+  normalizeBaseUrl,
+  isLocalOrPrivateUrl,
 } from '../lib/qr-generator';
 
 async function main() {
   const qrCodesDir = path.join(process.cwd(), 'public', 'qr-codes');
   fs.mkdirSync(qrCodesDir, { recursive: true });
 
-  const baseUrl = getAppBaseUrl();
-  const directory = buildCampusSignageDirectory(nodes, baseUrl);
+  // Priority: 1. CLI parameter -> 2. NEXT_PUBLIC_APP_URL env var -> 3. getAppBaseUrl()
+  const cliDomain = process.argv[2];
+  const baseUrl = cliDomain ? normalizeBaseUrl(cliDomain) : getAppBaseUrl();
 
   console.log(`====================================================`);
   console.log(` CampusPath — Generate All Campus QR Codes`);
-  console.log(` Base Application URL: ${baseUrl}`);
-  console.log(` Total Checkpoints to Generate: ${directory.length}`);
+  console.log(` Target Application URL: ${baseUrl}`);
+  console.log(` Total Checkpoints to Generate: ${nodes.length}`);
   console.log(` Output Directory: ./public/qr-codes/`);
   console.log(`====================================================\n`);
+
+  if (isLocalOrPrivateUrl(baseUrl)) {
+    console.warn(`⚠️ NOTICE: Generating QR codes for local development domain (${baseUrl}).`);
+    console.warn(`   These QR codes will only work on this local device.`);
+    console.warn(`   To generate QR codes for your deployed Vercel site, specify your domain:`);
+    console.warn(`   npx tsx scripts/generate-all-qrs.ts https://your-project.vercel.app\n`);
+  } else {
+    console.log(`✅ Production HTTPS Domain Confirmed: ${baseUrl}`);
+    console.log(`   All generated QR codes will open your live deployed website on mobile phones.\n`);
+  }
+
+  const directory = buildCampusSignageDirectory(nodes, baseUrl);
 
   const manifest: Array<{
     nodeId: string;
@@ -86,6 +101,7 @@ async function main() {
 
   console.log(`\n====================================================`);
   console.log(` All ${successCount}/${directory.length} QR Codes Successfully Generated & Verified!`);
+  console.log(` Base URL Encoded: ${baseUrl}`);
   console.log(` Manifest written to: ./public/qr-codes/manifest.json`);
   console.log(`====================================================`);
 }
@@ -94,4 +110,3 @@ main().catch((err) => {
   console.error('Failed to generate all QR codes:', err);
   process.exit(1);
 });
-

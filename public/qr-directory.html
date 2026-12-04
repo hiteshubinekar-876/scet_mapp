@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCET Mapp — Complete QR Code Directory &amp; Notation</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.45; }
+    header { background: linear-gradient(135deg, #14213d 0%, #2563eb 100%); color: #fff; padding: 24px 20px; }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    header h1 { margin: 0 0 6px; font-size: 24px; }
+    header p { margin: 0; color: #dbeafe; font-size: 14px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px auto; padding: 14px 16px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; }
+    .controls input, .controls select { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    .controls input { flex: 1; min-width: 220px; }
+    .controls button { background: #1e3a8a; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .floor-section { margin: 22px 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+    .floor-section h2 { margin: 0; padding: 14px 18px; background: #f1f5f9; border-bottom: 1px solid #e2e8f0; font-size: 16px; color: #14213d; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; text-align: left; vertical-align: middle; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #475569; background: #f8fafc; }
+    .num { width: 36px; color: #64748b; font-weight: 700; }
+    .qr-cell img { width: 56px; height: 56px; display: block; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; padding: 2px; }
+    code { font-family: Consolas, monospace; font-size: 12px; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #1e293b; }
+    .sub { font-size: 12px; color: #475569; margin-top: 2px; }
+    .url-cell code { word-break: break-all; font-size: 11px; }
+    .links-cell { white-space: nowrap; font-size: 12px; font-weight: 600; }
+    .links-cell a { color: #2563eb; text-decoration: none; }
+    .links-cell a:hover { text-decoration: underline; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; background: #eff6ff; color: #1d4ed8; }
+    .badge-entrance { background: #dcfce7; color: #15803d; }
+    .badge-lab { background: #fef3c7; color: #b45309; }
+    .badge-office { background: #fce7f3; color: #be185d; }
+    .badge-classroom { background: #ede9fe; color: #6d28d9; }
+    .badge-restroom { background: #e0f2fe; color: #0369a1; }
+    .badge-stair_lift { background: #f3e8ff; color: #7e22ce; }
+    @media print {
+      .controls { display: none; }
+      body { background: #fff; }
+      .floor-section { break-inside: avoid-page; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>SCET Mapp — Complete QR Code Directory (67 QR Codes)</h1>
+      <p>Suryodaya College of Engineering &amp; Technology, Nagpur · Connected to <strong>https://scetmapp.vercel.app</strong></p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Filter by Node ID, room name, or role (e.g. GATE, F1_F16, S-34, lift)..." />
+      <select id="fl">
+        <option value="all">All Sections</option>
+        <option value="-1">Landing Page / Entrance</option>
+        <option value="0">Ground Floor (0)</option>
+        <option value="1">First Floor (1)</option>
+        <option value="2">Second Floor (2)</option>
+      </select>
+      <button onclick="window.print()">Print Directory</button>
+    </div>
+    
+      <section class="floor-section" data-floor-section="-1">
+        <h2>Landing Page / Entrance QRs (2)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>QR</th>
+              <th>Node ID</th>
+              <th>Location &amp; Notation</th>
+              <th>Type</th>
+              <th>Encoded URL</th>
+              <th>Files</th>
+            </tr>
+          </thead>
+          <tbody>
+        <tr data-floor="-1" data-search="entrance_gate entrance gate qr (scetmapp.vercel.app) entrance landing page — opens https://scetmapp.vercel.app/?node=gate_main">
+          <td class="num">1</td>
+          <td class="qr-cell"><img src="./qr-entrance-gate.svg" alt="ENTRANCE_GATE QR" loading="lazy" /></td>
+          <td><code>ENTRANCE_GATE</code></td>
+          <td><strong>Entrance Gate QR (scetmapp.vercel.app)</strong><div class="sub">Landing Page — Opens https://scetmapp.vercel.app/?node=GATE_MAIN</div></td>
+          <td><span class="badge badge-entrance">entrance</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=GATE_MAIN</code></td>
+          <td class="links-cell">
+            <a href="./qr-entrance-gate.png" target="_blank">PNG</a> ·
+            <a href="./qr-entrance-gate.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/gate_main-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="-1" data-search="entrance_prod entrance gate prod qr (scetmapp.vercel.app) entrance landing page — opens https://scetmapp.vercel.app/?node=gate_main">
+          <td class="num">2</td>
+          <td class="qr-cell"><img src="./qr-entrance-gate-prod.svg" alt="ENTRANCE_PROD QR" loading="lazy" /></td>
+          <td><code>ENTRANCE_PROD</code></td>
+          <td><strong>Entrance Gate Prod QR (scetmapp.vercel.app)</strong><div class="sub">Landing Page — Opens https://scetmapp.vercel.app/?node=GATE_MAIN</div></td>
+          <td><span class="badge badge-entrance">entrance</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=GATE_MAIN</code></td>
+          <td class="links-cell">
+            <a href="./qr-entrance-gate-prod.png" target="_blank">PNG</a> ·
+            <a href="./qr-entrance-gate-prod.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/gate_main-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr></tbody>
+        </table>
+      </section>
+      <section class="floor-section" data-floor-section="0">
+        <h2>Ground Floor (Floor 0) (29)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>QR</th>
+              <th>Node ID</th>
+              <th>Location &amp; Notation</th>
+              <th>Type</th>
+              <th>Encoded URL</th>
+              <th>Files</th>
+            </tr>
+          </thead>
+          <tbody>
+        <tr data-floor="0" data-search="gate_main main entry gate entrance landing / entrance — sets starting checkpoint on /">
+          <td class="num">1</td>
+          <td class="qr-cell"><img src="./qr-codes/gate_main.svg" alt="GATE_MAIN QR" loading="lazy" /></td>
+          <td><code>GATE_MAIN</code></td>
+          <td><strong>Main Entry Gate</strong><div class="sub">Landing / Entrance — Sets starting checkpoint on /</div></td>
+          <td><span class="badge badge-entrance">entrance</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=GATE_MAIN</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/gate_main.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/gate_main.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/gate_main-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="gate main gate entrance landing / entrance — sets starting checkpoint on /">
+          <td class="num">2</td>
+          <td class="qr-cell"><img src="./qr-codes/gate.svg" alt="GATE QR" loading="lazy" /></td>
+          <td><code>GATE</code></td>
+          <td><strong>Main Gate</strong><div class="sub">Landing / Entrance — Sets starting checkpoint on /</div></td>
+          <td><span class="badge badge-entrance">entrance</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=GATE</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/gate.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/gate.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/gate-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_trust trust office office destination verification — verifies arrival on /verify">
+          <td class="num">3</td>
+          <td class="qr-cell"><img src="./qr-codes/g_trust.svg" alt="G_TRUST QR" loading="lazy" /></td>
+          <td><code>G_TRUST</code></td>
+          <td><strong>Trust Office</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-office">office</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_TRUST&amp;node=G_TRUST</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_trust.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_trust.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_trust-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_admin admin office office destination verification — verifies arrival on /verify">
+          <td class="num">4</td>
+          <td class="qr-cell"><img src="./qr-codes/g_admin.svg" alt="G_ADMIN QR" loading="lazy" /></td>
+          <td><code>G_ADMIN</code></td>
+          <td><strong>Admin Office</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-office">office</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_ADMIN&amp;node=G_ADMIN</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_admin.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_admin.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_admin-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_principal principal office office destination verification — verifies arrival on /verify">
+          <td class="num">5</td>
+          <td class="qr-cell"><img src="./qr-codes/g_principal.svg" alt="G_PRINCIPAL QR" loading="lazy" /></td>
+          <td><code>G_PRINCIPAL</code></td>
+          <td><strong>Principal Office</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-office">office</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_PRINCIPAL&amp;node=G_PRINCIPAL</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_principal.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_principal.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_principal-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_reception reception office destination verification — verifies arrival on /verify">
+          <td class="num">6</td>
+          <td class="qr-cell"><img src="./qr-codes/g_reception.svg" alt="G_RECEPTION QR" loading="lazy" /></td>
+          <td><code>G_RECEPTION</code></td>
+          <td><strong>Reception</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-office">office</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_RECEPTION&amp;node=G_RECEPTION</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_reception.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_reception.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_reception-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_cse_lab cse lab lab destination verification — verifies arrival on /verify">
+          <td class="num">7</td>
+          <td class="qr-cell"><img src="./qr-codes/g_cse_lab.svg" alt="G_CSE_LAB QR" loading="lazy" /></td>
+          <td><code>G_CSE_LAB</code></td>
+          <td><strong>CSE Lab</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_CSE_LAB&amp;node=G_CSE_LAB</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_cse_lab.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_cse_lab.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_cse_lab-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_main_lab main lab lab destination verification — verifies arrival on /verify">
+          <td class="num">8</td>
+          <td class="qr-cell"><img src="./qr-codes/g_main_lab.svg" alt="G_MAIN_LAB QR" loading="lazy" /></td>
+          <td><code>G_MAIN_LAB</code></td>
+          <td><strong>Main Lab</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_MAIN_LAB&amp;node=G_MAIN_LAB</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_main_lab.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_main_lab.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_main_lab-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_community_lab community lab lab destination verification — verifies arrival on /verify">
+          <td class="num">9</td>
+          <td class="qr-cell"><img src="./qr-codes/g_community_lab.svg" alt="G_COMMUNITY_LAB QR" loading="lazy" /></td>
+          <td><code>G_COMMUNITY_LAB</code></td>
+          <td><strong>Community Lab</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_COMMUNITY_LAB&amp;node=G_COMMUNITY_LAB</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_community_lab.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_community_lab.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_community_lab-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_restroom ground floor restrooms restroom destination verification — verifies arrival on /verify">
+          <td class="num">10</td>
+          <td class="qr-cell"><img src="./qr-codes/g_restroom.svg" alt="G_RESTROOM QR" loading="lazy" /></td>
+          <td><code>G_RESTROOM</code></td>
+          <td><strong>Ground Floor Restrooms</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-restroom">restroom</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_RESTROOM&amp;node=G_RESTROOM</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_restroom.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_restroom.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_restroom-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_stairs_west west stairs stair_lift floor transition — stairs / lift re-sync">
+          <td class="num">11</td>
+          <td class="qr-cell"><img src="./qr-codes/g_stairs_west.svg" alt="G_STAIRS_WEST QR" loading="lazy" /></td>
+          <td><code>G_STAIRS_WEST</code></td>
+          <td><strong>West Stairs</strong><div class="sub">Floor Transition — Stairs / Lift re-sync</div></td>
+          <td><span class="badge badge-stair_lift">stair lift</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=G_STAIRS_WEST</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_stairs_west.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_stairs_west.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_stairs_west-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_gcr girls common room (gcr) classroom destination verification — verifies arrival on /verify">
+          <td class="num">12</td>
+          <td class="qr-cell"><img src="./qr-codes/g_gcr.svg" alt="G_GCR QR" loading="lazy" /></td>
+          <td><code>G_GCR</code></td>
+          <td><strong>Girls Common Room (GCR)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-classroom">classroom</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_GCR&amp;node=G_GCR</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_gcr.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_gcr.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_gcr-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_staff_room staff room office destination verification — verifies arrival on /verify">
+          <td class="num">13</td>
+          <td class="qr-cell"><img src="./qr-codes/g_staff_room.svg" alt="G_STAFF_ROOM QR" loading="lazy" /></td>
+          <td><code>G_STAFF_ROOM</code></td>
+          <td><strong>Staff Room</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-office">office</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_STAFF_ROOM&amp;node=G_STAFF_ROOM</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_staff_room.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_staff_room.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_staff_room-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_elec_lab electrical lab lab destination verification — verifies arrival on /verify">
+          <td class="num">14</td>
+          <td class="qr-cell"><img src="./qr-codes/g_elec_lab.svg" alt="G_ELEC_LAB QR" loading="lazy" /></td>
+          <td><code>G_ELEC_LAB</code></td>
+          <td><strong>Electrical Lab</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_ELEC_LAB&amp;node=G_ELEC_LAB</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_elec_lab.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_elec_lab.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_elec_lab-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_sports sports room classroom destination verification — verifies arrival on /verify">
+          <td class="num">15</td>
+          <td class="qr-cell"><img src="./qr-codes/g_sports.svg" alt="G_SPORTS QR" loading="lazy" /></td>
+          <td><code>G_SPORTS</code></td>
+          <td><strong>Sports Room</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-classroom">classroom</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_SPORTS&amp;node=G_SPORTS</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_sports.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_sports.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_sports-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_staff_dept staff &amp; dept block office destination verification — verifies arrival on /verify">
+          <td class="num">16</td>
+          <td class="qr-cell"><img src="./qr-codes/g_staff_dept.svg" alt="G_STAFF_DEPT QR" loading="lazy" /></td>
+          <td><code>G_STAFF_DEPT</code></td>
+          <td><strong>Staff &amp; Dept Block</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-office">office</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_STAFF_DEPT&amp;node=G_STAFF_DEPT</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_staff_dept.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_staff_dept.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_staff_dept-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_book_shop book shop classroom destination verification — verifies arrival on /verify">
+          <td class="num">17</td>
+          <td class="qr-cell"><img src="./qr-codes/g_book_shop.svg" alt="G_BOOK_SHOP QR" loading="lazy" /></td>
+          <td><code>G_BOOK_SHOP</code></td>
+          <td><strong>Book Shop</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-classroom">classroom</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_BOOK_SHOP&amp;node=G_BOOK_SHOP</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_book_shop.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_book_shop.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_book_shop-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_library central library classroom destination verification — verifies arrival on /verify">
+          <td class="num">18</td>
+          <td class="qr-cell"><img src="./qr-codes/g_library.svg" alt="G_LIBRARY QR" loading="lazy" /></td>
+          <td><code>G_LIBRARY</code></td>
+          <td><strong>Central Library</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-classroom">classroom</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_LIBRARY&amp;node=G_LIBRARY</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_library.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_library.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_library-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_canteen canteen classroom destination verification — verifies arrival on /verify">
+          <td class="num">19</td>
+          <td class="qr-cell"><img src="./qr-codes/g_canteen.svg" alt="G_CANTEEN QR" loading="lazy" /></td>
+          <td><code>G_CANTEEN</code></td>
+          <td><strong>Canteen</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-classroom">classroom</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_CANTEEN&amp;node=G_CANTEEN</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_canteen.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_canteen.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_canteen-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_chem_lab chemistry lab lab destination verification — verifies arrival on /verify">
+          <td class="num">20</td>
+          <td class="qr-cell"><img src="./qr-codes/g_chem_lab.svg" alt="G_CHEM_LAB QR" loading="lazy" /></td>
+          <td><code>G_CHEM_LAB</code></td>
+          <td><strong>Chemistry Lab</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_CHEM_LAB&amp;node=G_CHEM_LAB</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_chem_lab.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_chem_lab.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_chem_lab-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_graphics_lab graphics lab lab destination verification — verifies arrival on /verify">
+          <td class="num">21</td>
+          <td class="qr-cell"><img src="./qr-codes/g_graphics_lab.svg" alt="G_GRAPHICS_LAB QR" loading="lazy" /></td>
+          <td><code>G_GRAPHICS_LAB</code></td>
+          <td><strong>Graphics Lab</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_GRAPHICS_LAB&amp;node=G_GRAPHICS_LAB</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_graphics_lab.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_graphics_lab.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_graphics_lab-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_auto_lab automobile lab lab destination verification — verifies arrival on /verify">
+          <td class="num">22</td>
+          <td class="qr-cell"><img src="./qr-codes/g_auto_lab.svg" alt="G_AUTO_LAB QR" loading="lazy" /></td>
+          <td><code>G_AUTO_LAB</code></td>
+          <td><strong>Automobile Lab</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_AUTO_LAB&amp;node=G_AUTO_LAB</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_auto_lab.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_auto_lab.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_auto_lab-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_design_lab design lab lab destination verification — verifies arrival on /verify">
+          <td class="num">23</td>
+          <td class="qr-cell"><img src="./qr-codes/g_design_lab.svg" alt="G_DESIGN_LAB QR" loading="lazy" /></td>
+          <td><code>G_DESIGN_LAB</code></td>
+          <td><strong>Design Lab</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=G_DESIGN_LAB&amp;node=G_DESIGN_LAB</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_design_lab.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_design_lab.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_design_lab-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_stairs ground stairs stair_lift floor transition — stairs / lift re-sync">
+          <td class="num">24</td>
+          <td class="qr-cell"><img src="./qr-codes/g_stairs.svg" alt="G_STAIRS QR" loading="lazy" /></td>
+          <td><code>G_STAIRS</code></td>
+          <td><strong>Ground Stairs</strong><div class="sub">Floor Transition — Stairs / Lift re-sync</div></td>
+          <td><span class="badge badge-stair_lift">stair lift</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=G_STAIRS</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_stairs.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_stairs.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_stairs-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_lift ground elevator stair_lift floor transition — stairs / lift re-sync">
+          <td class="num">25</td>
+          <td class="qr-cell"><img src="./qr-codes/g_lift.svg" alt="G_LIFT QR" loading="lazy" /></td>
+          <td><code>G_LIFT</code></td>
+          <td><strong>Ground Elevator</strong><div class="sub">Floor Transition — Stairs / Lift re-sync</div></td>
+          <td><span class="badge badge-stair_lift">stair lift</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=G_LIFT</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_lift.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_lift.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_lift-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_j1 ground main corridor junction junction corridor checkpoint — mid-route re-sync or start">
+          <td class="num">26</td>
+          <td class="qr-cell"><img src="./qr-codes/g_j1.svg" alt="G_J1 QR" loading="lazy" /></td>
+          <td><code>G_J1</code></td>
+          <td><strong>Ground Main Corridor Junction</strong><div class="sub">Corridor Checkpoint — Mid-route re-sync or start</div></td>
+          <td><span class="badge badge-junction">junction</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=G_J1</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_j1.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_j1.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_j1-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_corr_west ground west corridor junction corridor checkpoint — mid-route re-sync or start">
+          <td class="num">27</td>
+          <td class="qr-cell"><img src="./qr-codes/g_corr_west.svg" alt="G_CORR_WEST QR" loading="lazy" /></td>
+          <td><code>G_CORR_WEST</code></td>
+          <td><strong>Ground West Corridor</strong><div class="sub">Corridor Checkpoint — Mid-route re-sync or start</div></td>
+          <td><span class="badge badge-junction">junction</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=G_CORR_WEST</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_corr_west.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_corr_west.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_corr_west-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_corr_north ground north corridor junction corridor checkpoint — mid-route re-sync or start">
+          <td class="num">28</td>
+          <td class="qr-cell"><img src="./qr-codes/g_corr_north.svg" alt="G_CORR_NORTH QR" loading="lazy" /></td>
+          <td><code>G_CORR_NORTH</code></td>
+          <td><strong>Ground North Corridor</strong><div class="sub">Corridor Checkpoint — Mid-route re-sync or start</div></td>
+          <td><span class="badge badge-junction">junction</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=G_CORR_NORTH</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_corr_north.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_corr_north.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_corr_north-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="0" data-search="g_corr_east ground east corridor junction corridor checkpoint — mid-route re-sync or start">
+          <td class="num">29</td>
+          <td class="qr-cell"><img src="./qr-codes/g_corr_east.svg" alt="G_CORR_EAST QR" loading="lazy" /></td>
+          <td><code>G_CORR_EAST</code></td>
+          <td><strong>Ground East Corridor</strong><div class="sub">Corridor Checkpoint — Mid-route re-sync or start</div></td>
+          <td><span class="badge badge-junction">junction</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=G_CORR_EAST</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/g_corr_east.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/g_corr_east.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/g_corr_east-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr></tbody>
+        </table>
+      </section>
+      <section class="floor-section" data-floor-section="1">
+        <h2>First Floor — Civil Engineering (Floor 1) (17)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>QR</th>
+              <th>Node ID</th>
+              <th>Location &amp; Notation</th>
+              <th>Type</th>
+              <th>Encoded URL</th>
+              <th>Files</th>
+            </tr>
+          </thead>
+          <tbody>
+        <tr data-floor="1" data-search="f1_f16 room f-16 (geotech lab) lab destination verification — verifies arrival on /verify">
+          <td class="num">1</td>
+          <td class="qr-cell"><img src="./qr-codes/f1_f16.svg" alt="F1_F16 QR" loading="lazy" /></td>
+          <td><code>F1_F16</code></td>
+          <td><strong>Room F-16 (Geotech Lab)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F1_F16&amp;node=F1_F16</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f1_f16.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f1_f16.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f1_f16-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="1" data-search="f1_f17 room f-17 (surveying lab) lab destination verification — verifies arrival on /verify">
+          <td class="num">2</td>
+          <td class="qr-cell"><img src="./qr-codes/f1_f17.svg" alt="F1_F17 QR" loading="lazy" /></td>
+          <td><code>F1_F17</code></td>
+          <td><strong>Room F-17 (Surveying Lab)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F1_F17&amp;node=F1_F17</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f1_f17.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f1_f17.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f1_f17-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="1" data-search="f1_f18 room f-18 (structural analysis lab) lab destination verification — verifies arrival on /verify">
+          <td class="num">3</td>
+          <td class="qr-cell"><img src="./qr-codes/f1_f18.svg" alt="F1_F18 QR" loading="lazy" /></td>
+          <td><code>F1_F18</code></td>
+          <td><strong>Room F-18 (Structural Analysis Lab)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F1_F18&amp;node=F1_F18</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f1_f18.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f1_f18.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f1_f18-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="1" data-search="f1_f21 room f-21 (engg mechanics lab) lab destination verification — verifies arrival on /verify">
+          <td class="num">4</td>
+          <td class="qr-cell"><img src="./qr-codes/f1_f21.svg" alt="F1_F21 QR" loading="lazy" /></td>
+          <td><code>F1_F21</code></td>
+          <td><strong>Room F-21 (Engg Mechanics Lab)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F1_F21&amp;node=F1_F21</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f1_f21.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f1_f21.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f1_f21-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="1" data-search="f1_f20 room f-20 (class room [ce]) classroom destination verification — verifies arrival on /verify">
+          <td class="num">5</td>
+          <td class="qr-cell"><img src="./qr-codes/f1_f20.svg" alt="F1_F20 QR" loading="lazy" /></td>
+          <td><code>F1_F20</code></td>
+          <td><strong>Room F-20 (Class Room [CE])</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-classroom">classroom</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F1_F20&amp;node=F1_F20</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f1_f20.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f1_f20.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f1_f20-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="1" data-search="f1_f19 room f-19 (class room [ce]) classroom destination verification — verifies arrival on /verify">
+          <td class="num">6</td>
+          <td class="qr-cell"><img src="./qr-codes/f1_f19.svg" alt="F1_F19 QR" loading="lazy" /></td>
+          <td><code>F1_F19</code></td>
+          <td><strong>Room F-19 (Class Room [CE])</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-classroom">classroom</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F1_F19&amp;node=F1_F19</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f1_f19.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f1_f19.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f1_f19-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="1" data-search="f1_f22 room f-22 (concrete tech &amp; transportation lab) lab destination verification — verifies arrival on /verify">
+          <td class="num">7</td>
+          <td class="qr-cell"><img src="./qr-codes/f1_f22.svg" alt="F1_F22 QR" loading="lazy" /></td>
+          <td><code>F1_F22</code></td>
+          <td><strong>Room F-22 (Concrete Tech &amp; Transportation Lab)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F1_F22&amp;node=F1_F22</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f1_f22.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f1_f22.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f1_f22-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="1" data-search="f1_f24 room f-24 (civil head &amp; dept office) office destination verification — verifies arrival on /verify">
+          <td class="num">8</td>
+          <td class="qr-cell"><img src="./qr-codes/f1_f24.svg" alt="F1_F24 QR" loading="lazy" /></td>
+          <td><code>F1_F24</code></td>
+          <td><strong>Room F-24 (Civil Head &amp; Dept Office)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-office">office</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F1_F24&amp;node=F1_F24</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f1_f24.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f1_f24.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f1_f24-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="1" data-search="f1_f23 room f-23 (engg geology lab) lab destination verification — verifies arrival on /verify">
+          <td class="num">9</td>
+          <td class="qr-cell"><img src="./qr-codes/f1_f23.svg" alt="F1_F23 QR" loading="lazy" /></td>
+          <td><code>F1_F23</code></td>
+          <td><strong>Room F-23 (Engg Geology Lab)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F1_F23&amp;node=F1_F23</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f1_f23.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f1_f23.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f1_f23-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="1" data-search="f1_f25 room f-25 (class room [ce]) classroom destination verification — verifies arrival on /verify">
+          <td class="num">10</td>
+          <td class="qr-cell"><img src="./qr-codes/f1_f25.svg" alt="F1_F25 QR" loading="lazy" /></td>
+          <td><code>F1_F25</code></td>
+          <td><strong>Room F-25 (Class Room [CE])</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-classroom">classroom</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F1_F25&amp;node=F1_F25</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f1_f25.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f1_f25.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f1_f25-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="1" data-search="f1_f26 room f-26 (environmental engg lab) lab destination verification — verifies arrival on /verify">
+          <td class="num">11</td>
+          <td class="qr-cell"><img src="./qr-codes/f1_f26.svg" alt="F1_F26 QR" loading="lazy" /></td>
+          <td><code>F1_F26</code></td>
+          <td><strong>Room F-26 (Environmental Engg Lab)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F1_F26&amp;node=F1_F26</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f1_f26.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f1_f26.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f1_f26-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="1" data-search="f1_lift first floor elevator stair_lift floor transition — stairs / lift re-sync">
+          <td class="num">12</td>
+          <td class="qr-cell"><img src="./qr-codes/f1_lift.svg" alt="F1_LIFT QR" loading="lazy" /></td>
+          <td><code>F1_LIFT</code></td>
+          <td><strong>First Floor Elevator</strong><div class="sub">Floor Transition — Stairs / Lift re-sync</div></td>
+          <td><span class="badge badge-stair_lift">stair lift</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=F1_LIFT</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f1_lift.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f1_lift.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f1_lift-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="1" data-search="f1_stairs first floor stairs stair_lift floor transition — stairs / lift re-sync">
+          <td class="num">13</td>
+          <td class="qr-cell"><img src="./qr-codes/f1_stairs.svg" alt="F1_STAIRS QR" loading="lazy" /></td>
+          <td><code>F1_STAIRS</code></td>
+          <td><strong>First Floor Stairs</strong><div class="sub">Floor Transition — Stairs / Lift re-sync</div></td>
+          <td><span class="badge badge-stair_lift">stair lift</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=F1_STAIRS</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f1_stairs.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f1_stairs.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f1_stairs-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="1" data-search="f1_f27 room f-27 (boys toilet) restroom destination verification — verifies arrival on /verify">
+          <td class="num">14</td>
+          <td class="qr-cell"><img src="./qr-codes/f1_f27.svg" alt="F1_F27 QR" loading="lazy" /></td>
+          <td><code>F1_F27</code></td>
+          <td><strong>Room F-27 (Boys Toilet)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-restroom">restroom</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F1_F27&amp;node=F1_F27</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f1_f27.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f1_f27.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f1_f27-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="1" data-search="f1_f28 room f-28 (girls toilet) restroom destination verification — verifies arrival on /verify">
+          <td class="num">15</td>
+          <td class="qr-cell"><img src="./qr-codes/f1_f28.svg" alt="F1_F28 QR" loading="lazy" /></td>
+          <td><code>F1_F28</code></td>
+          <td><strong>Room F-28 (Girls Toilet)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-restroom">restroom</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F1_F28&amp;node=F1_F28</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f1_f28.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f1_f28.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f1_f28-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="1" data-search="f1_j1 first floor main junction junction corridor checkpoint — mid-route re-sync or start">
+          <td class="num">16</td>
+          <td class="qr-cell"><img src="./qr-codes/f1_j1.svg" alt="F1_J1 QR" loading="lazy" /></td>
+          <td><code>F1_J1</code></td>
+          <td><strong>First Floor Main Junction</strong><div class="sub">Corridor Checkpoint — Mid-route re-sync or start</div></td>
+          <td><span class="badge badge-junction">junction</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=F1_J1</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f1_j1.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f1_j1.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f1_j1-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="1" data-search="f1_corr_west first floor north-west corridor junction corridor checkpoint — mid-route re-sync or start">
+          <td class="num">17</td>
+          <td class="qr-cell"><img src="./qr-codes/f1_corr_west.svg" alt="F1_CORR_WEST QR" loading="lazy" /></td>
+          <td><code>F1_CORR_WEST</code></td>
+          <td><strong>First Floor North-West Corridor</strong><div class="sub">Corridor Checkpoint — Mid-route re-sync or start</div></td>
+          <td><span class="badge badge-junction">junction</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=F1_CORR_WEST</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f1_corr_west.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f1_corr_west.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f1_corr_west-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr></tbody>
+        </table>
+      </section>
+      <section class="floor-section" data-floor-section="2">
+        <h2>Second Floor (Floor 2) (19)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>QR</th>
+              <th>Node ID</th>
+              <th>Location &amp; Notation</th>
+              <th>Type</th>
+              <th>Encoded URL</th>
+              <th>Files</th>
+            </tr>
+          </thead>
+          <tbody>
+        <tr data-floor="2" data-search="f2_s20 room s-20 (advance digital system design &amp; project lab) lab destination verification — verifies arrival on /verify">
+          <td class="num">1</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_s20.svg" alt="F2_S20 QR" loading="lazy" /></td>
+          <td><code>F2_S20</code></td>
+          <td><strong>Room S-20 (Advance Digital System Design &amp; Project Lab)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F2_S20&amp;node=F2_S20</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_s20.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_s20.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_s20-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="2" data-search="f2_s19 room s-19 (seminar hall) classroom destination verification — verifies arrival on /verify">
+          <td class="num">2</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_s19.svg" alt="F2_S19 QR" loading="lazy" /></td>
+          <td><code>F2_S19</code></td>
+          <td><strong>Room S-19 (Seminar Hall)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-classroom">classroom</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F2_S19&amp;node=F2_S19</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_s19.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_s19.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_s19-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="2" data-search="f2_stairs second floor stairs stair_lift floor transition — stairs / lift re-sync">
+          <td class="num">3</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_stairs.svg" alt="F2_STAIRS QR" loading="lazy" /></td>
+          <td><code>F2_STAIRS</code></td>
+          <td><strong>Second Floor Stairs</strong><div class="sub">Floor Transition — Stairs / Lift re-sync</div></td>
+          <td><span class="badge badge-stair_lift">stair lift</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=F2_STAIRS</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_stairs.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_stairs.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_stairs-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="2" data-search="f2_lift second floor elevator stair_lift floor transition — stairs / lift re-sync">
+          <td class="num">4</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_lift.svg" alt="F2_LIFT QR" loading="lazy" /></td>
+          <td><code>F2_LIFT</code></td>
+          <td><strong>Second Floor Elevator</strong><div class="sub">Floor Transition — Stairs / Lift re-sync</div></td>
+          <td><span class="badge badge-stair_lift">stair lift</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=F2_LIFT</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_lift.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_lift.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_lift-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="2" data-search="f2_s32 room s-32 (gents toilet) restroom destination verification — verifies arrival on /verify">
+          <td class="num">5</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_s32.svg" alt="F2_S32 QR" loading="lazy" /></td>
+          <td><code>F2_S32</code></td>
+          <td><strong>Room S-32 (Gents Toilet)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-restroom">restroom</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F2_S32&amp;node=F2_S32</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_s32.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_s32.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_s32-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="2" data-search="f2_s33 room s-33 (ladies toilet) restroom destination verification — verifies arrival on /verify">
+          <td class="num">6</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_s33.svg" alt="F2_S33 QR" loading="lazy" /></td>
+          <td><code>F2_S33</code></td>
+          <td><strong>Room S-33 (Ladies Toilet)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-restroom">restroom</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F2_S33&amp;node=F2_S33</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_s33.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_s33.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_s33-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="2" data-search="f2_s35 room s-35 (class room) classroom destination verification — verifies arrival on /verify">
+          <td class="num">7</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_s35.svg" alt="F2_S35 QR" loading="lazy" /></td>
+          <td><code>F2_S35</code></td>
+          <td><strong>Room S-35 (Class Room)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-classroom">classroom</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F2_S35&amp;node=F2_S35</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_s35.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_s35.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_s35-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="2" data-search="f2_s34 room s-34 (computer lab / odpps &amp; software workshop) lab destination verification — verifies arrival on /verify">
+          <td class="num">8</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_s34.svg" alt="F2_S34 QR" loading="lazy" /></td>
+          <td><code>F2_S34</code></td>
+          <td><strong>Room S-34 (Computer Lab / ODPPS &amp; Software Workshop)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F2_S34&amp;node=F2_S34</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_s34.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_s34.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_s34-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="2" data-search="f2_s37 room s-37 (head &amp; dept office) office destination verification — verifies arrival on /verify">
+          <td class="num">9</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_s37.svg" alt="F2_S37 QR" loading="lazy" /></td>
+          <td><code>F2_S37</code></td>
+          <td><strong>Room S-37 (Head &amp; Dept Office)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-office">office</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F2_S37&amp;node=F2_S37</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_s37.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_s37.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_s37-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="2" data-search="f2_s36 room s-36 (class room) classroom destination verification — verifies arrival on /verify">
+          <td class="num">10</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_s36.svg" alt="F2_S36 QR" loading="lazy" /></td>
+          <td><code>F2_S36</code></td>
+          <td><strong>Room S-36 (Class Room)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-classroom">classroom</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F2_S36&amp;node=F2_S36</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_s36.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_s36.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_s36-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="2" data-search="f2_s38 room s-38 (class room) classroom destination verification — verifies arrival on /verify">
+          <td class="num">11</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_s38.svg" alt="F2_S38 QR" loading="lazy" /></td>
+          <td><code>F2_S38</code></td>
+          <td><strong>Room S-38 (Class Room)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-classroom">classroom</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F2_S38&amp;node=F2_S38</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_s38.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_s38.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_s38-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="2" data-search="f2_s39 room s-39 (digital circuit &amp; dsp lab) lab destination verification — verifies arrival on /verify">
+          <td class="num">12</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_s39.svg" alt="F2_S39 QR" loading="lazy" /></td>
+          <td><code>F2_S39</code></td>
+          <td><strong>Room S-39 (Digital Circuit &amp; DSP Lab)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F2_S39&amp;node=F2_S39</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_s39.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_s39.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_s39-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="2" data-search="f2_s40 room s-40 (electronics devices &amp; workshop lab) lab destination verification — verifies arrival on /verify">
+          <td class="num">13</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_s40.svg" alt="F2_S40 QR" loading="lazy" /></td>
+          <td><code>F2_S40</code></td>
+          <td><strong>Room S-40 (Electronics Devices &amp; Workshop Lab)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F2_S40&amp;node=F2_S40</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_s40.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_s40.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_s40-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="2" data-search="f2_s41 room s-41 (comm electronics &amp; digital comm lab) lab destination verification — verifies arrival on /verify">
+          <td class="num">14</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_s41.svg" alt="F2_S41 QR" loading="lazy" /></td>
+          <td><code>F2_S41</code></td>
+          <td><strong>Room S-41 (Comm Electronics &amp; Digital Comm Lab)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F2_S41&amp;node=F2_S41</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_s41.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_s41.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_s41-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="2" data-search="f2_s42 room s-42 (analog circuit &amp; dsp lab) lab destination verification — verifies arrival on /verify">
+          <td class="num">15</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_s42.svg" alt="F2_S42 QR" loading="lazy" /></td>
+          <td><code>F2_S42</code></td>
+          <td><strong>Room S-42 (Analog Circuit &amp; DSP Lab)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F2_S42&amp;node=F2_S42</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_s42.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_s42.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_s42-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="2" data-search="f2_s43 room s-43 (microprocessor &amp; network lab) lab destination verification — verifies arrival on /verify">
+          <td class="num">16</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_s43.svg" alt="F2_S43 QR" loading="lazy" /></td>
+          <td><code>F2_S43</code></td>
+          <td><strong>Room S-43 (Microprocessor &amp; Network Lab)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F2_S43&amp;node=F2_S43</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_s43.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_s43.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_s43-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="2" data-search="f2_s44 room s-44 (tv engg &amp; microwave/radar lab) lab destination verification — verifies arrival on /verify">
+          <td class="num">17</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_s44.svg" alt="F2_S44 QR" loading="lazy" /></td>
+          <td><code>F2_S44</code></td>
+          <td><strong>Room S-44 (TV Engg &amp; Microwave/Radar Lab)</strong><div class="sub">Destination Verification — Verifies arrival on /verify</div></td>
+          <td><span class="badge badge-lab">lab</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/verify?target=F2_S44&amp;node=F2_S44</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_s44.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_s44.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_s44-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="2" data-search="f2_j1 second floor main junction junction corridor checkpoint — mid-route re-sync or start">
+          <td class="num">18</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_j1.svg" alt="F2_J1 QR" loading="lazy" /></td>
+          <td><code>F2_J1</code></td>
+          <td><strong>Second Floor Main Junction</strong><div class="sub">Corridor Checkpoint — Mid-route re-sync or start</div></td>
+          <td><span class="badge badge-junction">junction</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=F2_J1</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_j1.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_j1.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_j1-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr>
+        <tr data-floor="2" data-search="f2_corr_north second floor north corridor junction corridor checkpoint — mid-route re-sync or start">
+          <td class="num">19</td>
+          <td class="qr-cell"><img src="./qr-codes/f2_corr_north.svg" alt="F2_CORR_NORTH QR" loading="lazy" /></td>
+          <td><code>F2_CORR_NORTH</code></td>
+          <td><strong>Second Floor North Corridor</strong><div class="sub">Corridor Checkpoint — Mid-route re-sync or start</div></td>
+          <td><span class="badge badge-junction">junction</span></td>
+          <td class="url-cell"><code>https://scetmapp.vercel.app/?node=F2_CORR_NORTH</code></td>
+          <td class="links-cell">
+            <a href="./qr-codes/f2_corr_north.png" target="_blank">PNG</a> ·
+            <a href="./qr-codes/f2_corr_north.svg" target="_blank">SVG</a> ·
+            <a href="./qr-posters/f2_corr_north-poster.svg" target="_blank">Poster</a>
+          </td>
+        </tr></tbody>
+        </table>
+      </section>
+  </main>
+  <script>
+    const q = document.getElementById('q');
+    const fl = document.getElementById('fl');
+    function filter() {
+      const term = q.value.trim().toLowerCase();
+      const f = fl.value;
+      document.querySelectorAll('.floor-section').forEach((sec) => {
+        const secFloor = sec.getAttribute('data-floor-section');
+        if (f !== 'all' && secFloor !== f) { sec.style.display = 'none'; return; }
+        let visible = 0;
+        sec.querySelectorAll('tbody tr').forEach((tr) => {
+          const match = !term || tr.getAttribute('data-search').includes(term);
+          tr.style.display = match ? '' : 'none';
+          if (match) visible++;
+        });
+        sec.style.display = visible > 0 ? '' : 'none';
+      });
+    }
+    q.addEventListener('input', filter);
+    fl.addEventListener('change', filter);
+  </script>
+</body>
+</html>

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { nodes } from '../../../lib/graph';
 import {
   buildCampusSignageDirectory,
+  buildPrintablePosterSvg,
   generateQrSvg,
   getAppBaseUrl,
   normalizeBaseUrl,
@@ -257,6 +258,35 @@ export default function QrManagementPage() {
                 breakInside: 'avoid',
               }}
             >
+              {/* Branded SCET Logo Banner for Direct Printing */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  width: '100%',
+                  padding: '8px 12px',
+                  borderRadius: '10px',
+                  background: 'linear-gradient(135deg, #14213D 0%, #2563EB 100%)',
+                  color: '#ffffff',
+                  marginBottom: '12px',
+                  textAlign: 'left',
+                }}
+              >
+                <svg width="30" height="30" viewBox="0 0 84 84" aria-hidden="true" style={{ flexShrink: 0 }}>
+                  <rect x="0" y="0" width="84" height="84" rx="18" fill="#ffffff" fillOpacity="0.16" />
+                  <path d="M42 14 L64 24 V44 C64 58 54 68 42 73 C30 68 20 58 20 44 V24 Z" fill="#ffffff" />
+                  <path d="M42 22 L56 28.5 V43 C56 52.5 49.5 60 42 64 C34.5 60 28 52.5 28 43 V28.5 Z" fill="#2563EB" />
+                  <path d="M42 30 L49 48 L42 44.5 L35 48 Z" fill="#ffffff" />
+                </svg>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontSize: '13px', fontWeight: 800, lineHeight: 1.1 }}>SCET Mapp</div>
+                  <div style={{ fontSize: '9px', color: '#dbeafe', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    Suryodaya College of Engineering &amp; Tech
+                  </div>
+                </div>
+              </div>
+
               {/* Category & Floor Tags */}
               <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '10px' }}>
                 <span
@@ -349,9 +379,14 @@ export default function QrManagementPage() {
                   type="button"
                   className="btn-secondary"
                   style={{ flex: 1, padding: '6px 10px', fontSize: '11px', minHeight: '36px' }}
-                  onClick={() => handleDownloadSvg(svgMarkup, `scet-qr-${item.nodeId.toLowerCase()}`)}
+                  onClick={() =>
+                    handleDownloadSvg(
+                      buildPrintablePosterSvg(item, svgMarkup),
+                      `scet-poster-${item.nodeId.toLowerCase()}`
+                    )
+                  }
                 >
-                  ⬇️ SVG
+                  ⬇️ Poster (Logo)
                 </button>
               </div>
 

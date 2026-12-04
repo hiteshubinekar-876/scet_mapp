@@ -388,3 +388,96 @@ export function buildCampusSignageDirectory(
     };
   });
 }
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+/**
+ * Build a self-contained, print-ready branded SVG signage poster (600x820)
+ * featuring the SCET Mapp crest logo, college header, floor/category badges,
+ * room title, permanent node ID, and embedded vector QR code.
+ */
+export function buildPrintablePosterSvg(
+  item: QrSignageMetadata,
+  qrSvgMarkup: string
+): string {
+  const floorLabel =
+    item.floor === 0 ? 'Ground Floor' : item.floor === 1 ? 'First Floor' : `Floor ${item.floor}`;
+  const catLabel = item.category.replace('_', ' ').toUpperCase();
+  const safeName = escapeXml(item.name);
+  const safeId = escapeXml(item.nodeId);
+  const safeUrl = escapeXml(item.url);
+  const isEntry = item.category === 'entrance' || item.category === 'junction' || item.category === 'stair_lift';
+  const scanPrompt = isEntry
+    ? 'Scan with Phone Camera to Start Navigation'
+    : 'Scan Upon Arrival to Verify Destination';
+
+  const viewBoxMatch = qrSvgMarkup.match(/viewBox="([^"]+)"/i);
+  const qrViewBox = viewBoxMatch ? viewBoxMatch[1] : '0 0 33 33';
+  const qrInner = qrSvgMarkup
+    .replace(/^[\s\S]*?<svg[^>]*>/i, '')
+    .replace(/<\/svg>\s*$/i, '');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 820" width="600" height="820">
+  <defs>
+    <linearGradient id="scet-hdr-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14213D" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+
+  <!-- Printable Card Frame -->
+  <rect x="8" y="8" width="584" height="804" rx="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="3" />
+
+  <!-- Top College Header Banner -->
+  <path d="M 8 32 Q 8 8 32 8 L 568 8 Q 592 8 592 32 L 592 140 L 8 140 Z" fill="url(#scet-hdr-grad)" />
+
+  <!-- SCET Crest Logo -->
+  <g transform="translate(28, 28)">
+    <rect x="0" y="0" width="84" height="84" rx="18" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" />
+    <path d="M42 14 L64 24 V44 C64 58 54 68 42 73 C30 68 20 58 20 44 V24 Z" fill="#ffffff" />
+    <path d="M42 22 L56 28.5 V43 C56 52.5 49.5 60 42 64 C34.5 60 28 52.5 28 43 V28.5 Z" fill="#2563EB" />
+    <path d="M42 30 L49 48 L42 44.5 L35 48 Z" fill="#ffffff" />
+  </g>
+
+  <!-- College Title -->
+  <text x="128" y="54" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#ffffff">SCET Mapp</text>
+  <text x="128" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#dbeafe">Suryodaya College of Engineering &amp; Technology</text>
+  <text x="128" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#93c5fd">Nagpur · Smart Campus Indoor Navigation</text>
+
+  <!-- Category & Floor Badges -->
+  <rect x="36" y="162" width="150" height="32" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" />
+  <text x="111" y="183" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8">${catLabel}</text>
+
+  <rect x="414" y="162" width="150" height="32" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="489" y="183" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#334155">${escapeXml(floorLabel)}</text>
+
+  <!-- Location Title & ID -->
+  <text x="300" y="238" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#0f172a">${safeName.slice(0, 38)}</text>
+  <rect x="200" y="252" width="200" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="300" y="271" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#334155">ID: ${safeId}</text>
+
+  <!-- QR Frame -->
+  <rect x="115" y="298" width="370" height="370" rx="20" fill="#ffffff" stroke="#1e3a8a" stroke-width="3" />
+  <svg x="130" y="313" width="340" height="340" viewBox="${qrViewBox}">
+    ${qrInner}
+  </svg>
+
+  <!-- Scan Prompt -->
+  <text x="300" y="706" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1e3a8a">${scanPrompt}</text>
+
+  <!-- URL Strip -->
+  <rect x="36" y="724" width="528" height="34" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="300" y="746" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#475569">${safeUrl.slice(0, 68)}</text>
+
+  <!-- Footer -->
+  <text x="300" y="788" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#64748b" letter-spacing="1">SCET CAMPUSPATH · OFFICIAL NAVIGATIONAL SIGNAGE</text>
+</svg>`;
+}

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 820" width="600" height="820">
+  <defs>
+    <linearGradient id="scet-hdr-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14213D" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+
+  <!-- Printable Card Frame -->
+  <rect x="8" y="8" width="584" height="804" rx="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="3" />
+
+  <!-- Top College Header Banner -->
+  <path d="M 8 32 Q 8 8 32 8 L 568 8 Q 592 8 592 32 L 592 140 L 8 140 Z" fill="url(#scet-hdr-grad)" />
+
+  <!-- SCET Crest Logo -->
+  <g transform="translate(28, 28)">
+    <rect x="0" y="0" width="84" height="84" rx="18" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" />
+    <path d="M42 14 L64 24 V44 C64 58 54 68 42 73 C30 68 20 58 20 44 V24 Z" fill="#ffffff" />
+    <path d="M42 22 L56 28.5 V43 C56 52.5 49.5 60 42 64 C34.5 60 28 52.5 28 43 V28.5 Z" fill="#2563EB" />
+    <path d="M42 30 L49 48 L42 44.5 L35 48 Z" fill="#ffffff" />
+  </g>
+
+  <!-- College Title -->
+  <text x="128" y="54" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#ffffff">SCET Mapp</text>
+  <text x="128" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#dbeafe">Suryodaya College of Engineering &amp; Technology</text>
+  <text x="128" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#93c5fd">Nagpur · Smart Campus Indoor Navigation</text>
+
+  <!-- Category & Floor Badges -->
+  <rect x="36" y="162" width="150" height="32" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" />
+  <text x="111" y="183" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8">CLASSROOM</text>
+
+  <rect x="414" y="162" width="150" height="32" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="489" y="183" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#334155">Floor 2</text>
+
+  <!-- Location Title & ID -->
+  <text x="300" y="238" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#0f172a">Room S-36 (Class Room)</text>
+  <rect x="200" y="252" width="200" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="300" y="271" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#334155">ID: F2_S36</text>
+
+  <!-- QR Frame -->
+  <rect x="115" y="298" width="370" height="370" rx="20" fill="#ffffff" stroke="#1e3a8a" stroke-width="3" />
+  <svg x="130" y="313" width="340" height="340" viewBox="0 0 41 41">
+    
+  <rect width="41" height="41" fill="#ffffff"/>
+  <path d="M4,4h1v1h-1z M5,4h1v1h-1z M6,4h1v1h-1z M7,4h1v1h-1z M8,4h1v1h-1z M9,4h1v1h-1z M10,4h1v1h-1z M12,4h1v1h-1z M15,4h1v1h-1z M16,4h1v1h-1z M18,4h1v1h-1z M19,4h1v1h-1z M20,4h1v1h-1z M22,4h1v1h-1z M25,4h1v1h-1z M27,4h1v1h-1z M30,4h1v1h-1z M31,4h1v1h-1z M32,4h1v1h-1z M33,4h1v1h-1z M34,4h1v1h-1z M35,4h1v1h-1z M36,4h1v1h-1z M4,5h1v1h-1z M10,5h1v1h-1z M13,5h1v1h-1z M16,5h1v1h-1z M23,5h1v1h-1z M25,5h1v1h-1z M26,5h1v1h-1z M30,5h1v1h-1z M36,5h1v1h-1z M4,6h1v1h-1z M6,6h1v1h-1z M7,6h1v1h-1z M8,6h1v1h-1z M10,6h1v1h-1z M14,6h1v1h-1z M15,6h1v1h-1z M17,6h1v1h-1z M21,6h1v1h-1z M22,6h1v1h-1z M23,6h1v1h-1z M25,6h1v1h-1z M27,6h1v1h-1z M28,6h1v1h-1z M30,6h1v1h-1z M32,6h1v1h-1z M33,6h1v1h-1z M34,6h1v1h-1z M36,6h1v1h-1z M4,7h1v1h-1z M6,7h1v1h-1z M7,7h1v1h-1z M8,7h1v1h-1z M10,7h1v1h-1z M12,7h1v1h-1z M13,7h1v1h-1z M16,7h1v1h-1z M18,7h1v1h-1z M19,7h1v1h-1z M20,7h1v1h-1z M25,7h1v1h-1z M28,7h1v1h-1z M30,7h1v1h-1z M32,7h1v1h-1z M33,7h1v1h-1z M34,7h1v1h-1z M36,7h1v1h-1z M4,8h1v1h-1z M6,8h1v1h-1z M7,8h1v1h-1z M8,8h1v1h-1z M10,8h1v1h-1z M12,8h1v1h-1z M15,8h1v1h-1z M17,8h1v1h-1z M18,8h1v1h-1z M26,8h1v1h-1z M30,8h1v1h-1z M32,8h1v1h-1z M33,8h1v1h-1z M34,8h1v1h-1z M36,8h1v1h-1z M4,9h1v1h-1z M10,9h1v1h-1z M12,9h1v1h-1z M14,9h1v1h-1z M15,9h1v1h-1z M16,9h1v1h-1z M17,9h1v1h-1z M23,9h1v1h-1z M24,9h1v1h-1z M28,9h1v1h-1z M30,9h1v1h-1z M36,9h1v1h-1z M4,10h1v1h-1z M5,10h1v1h-1z M6,10h1v1h-1z M7,10h1v1h-1z M8,10h1v1h-1z M9,10h1v1h-1z M10,10h1v1h-1z M12,10h1v1h-1z M14,10h1v1h-1z M16,10h1v1h-1z M18,10h1v1h-1z M20,10h1v1h-1z M22,10h1v1h-1z M24,10h1v1h-1z M26,10h1v1h-1z M28,10h1v1h-1z M30,10h1v1h-1z M31,10h1v1h-1z M32,10h1v1h-1z M33,10h1v1h-1z M34,10h1v1h-1z M35,10h1v1h-1z M36,10h1v1h-1z M12,11h1v1h-1z M14,11h1v1h-1z M16,11h1v1h-1z M18,11h1v1h-1z M21,11h1v1h-1z M22,11h1v1h-1z M24,11h1v1h-1z M25,11h1v1h-1z M4,12h1v1h-1z M8,12h1v1h-1z M10,12h1v1h-1z M11,12h1v1h-1z M12,12h1v1h-1z M14,12h1v1h-1z M16,12h1v1h-1z M20,12h1v1h-1z M21,12h1v1h-1z M23,12h1v1h-1z M24,12h1v1h-1z M25,12h1v1h-1z M26,12h1v1h-1z M28,12h1v1h-1z M29,12h1v1h-1z M30,12h1v1h-1z M31,12h1v1h-1z M32,12h1v1h-1z M33,12h1v1h-1z M36,12h1v1h-1z M6,13h1v1h-1z M9,13h1v1h-1z M14,13h1v1h-1z M15,13h1v1h-1z M17,13h1v1h-1z M19,13h1v1h-1z M20,13h1v1h-1z M21,13h1v1h-1z M22,13h1v1h-1z M26,13h1v1h-1z M27,13h1v1h-1z M29,13h1v1h-1z M33,13h1v1h-1z M34,13h1v1h-1z M8,14h1v1h-1z M9,14h1v1h-1z M10,14h1v1h-1z M13,14h1v1h-1z M19,14h1v1h-1z M21,14h1v1h-1z M22,14h1v1h-1z M26,14h1v1h-1z M27,14h1v1h-1z M29,14h1v1h-1z M33,14h1v1h-1z M35,14h1v1h-1z M7,15h1v1h-1z M8,15h1v1h-1z M9,15h1v1h-1z M12,15h1v1h-1z M14,15h1v1h-1z M15,15h1v1h-1z M18,15h1v1h-1z M21,15h1v1h-1z M22,15h1v1h-1z M23,15h1v1h-1z M25,15h1v1h-1z M27,15h1v1h-1z M28,15h1v1h-1z M29,15h1v1h-1z M30,15h1v1h-1z M36,15h1v1h-1z M4,16h1v1h-1z M9,16h1v1h-1z M10,16h1v1h-1z M11,16h1v1h-1z M13,16h1v1h-1z M15,16h1v1h-1z M16,16h1v1h-1z M17,16h1v1h-1z M18,16h1v1h-1z M19,16h1v1h-1z M20,16h1v1h-1z M23,16h1v1h-1z M24,16h1v1h-1z M25,16h1v1h-1z M30,16h1v1h-1z M32,16h1v1h-1z M33,16h1v1h-1z M36,16h1v1h-1z M4,17h1v1h-1z M6,17h1v1h-1z M7,17h1v1h-1z M8,17h1v1h-1z M12,17h1v1h-1z M13,17h1v1h-1z M15,17h1v1h-1z M16,17h1v1h-1z M17,17h1v1h-1z M19,17h1v1h-1z M21,17h1v1h-1z M22,17h1v1h-1z M26,17h1v1h-1z M27,17h1v1h-1z M28,17h1v1h-1z M29,17h1v1h-1z M31,17h1v1h-1z M4,18h1v1h-1z M7,18h1v1h-1z M8,18h1v1h-1z M10,18h1v1h-1z M11,18h1v1h-1z M14,18h1v1h-1z M16,18h1v1h-1z M17,18h1v1h-1z M18,18h1v1h-1z M19,18h1v1h-1z M21,18h1v1h-1z M22,18h1v1h-1z M24,18h1v1h-1z M25,18h1v1h-1z M26,18h1v1h-1z M27,18h1v1h-1z M29,18h1v1h-1z M30,18h1v1h-1z M31,18h1v1h-1z M35,18h1v1h-1z M5,19h1v1h-1z M7,19h1v1h-1z M8,19h1v1h-1z M11,19h1v1h-1z M12,19h1v1h-1z M13,19h1v1h-1z M16,19h1v1h-1z M20,19h1v1h-1z M21,19h1v1h-1z M23,19h1v1h-1z M24,19h1v1h-1z M25,19h1v1h-1z M26,19h1v1h-1z M28,19h1v1h-1z M29,19h1v1h-1z M30,19h1v1h-1z M31,19h1v1h-1z M32,19h1v1h-1z M33,19h1v1h-1z M4,20h1v1h-1z M6,20h1v1h-1z M10,20h1v1h-1z M13,20h1v1h-1z M17,20h1v1h-1z M18,20h1v1h-1z M21,20h1v1h-1z M22,20h1v1h-1z M25,20h1v1h-1z M26,20h1v1h-1z M30,20h1v1h-1z M32,20h1v1h-1z M33,20h1v1h-1z M35,20h1v1h-1z M5,21h1v1h-1z M9,21h1v1h-1z M11,21h1v1h-1z M12,21h1v1h-1z M14,21h1v1h-1z M16,21h1v1h-1z M17,21h1v1h-1z M18,21h1v1h-1z M19,21h1v1h-1z M22,21h1v1h-1z M26,21h1v1h-1z M27,21h1v1h-1z M33,21h1v1h-1z M34,21h1v1h-1z M35,21h1v1h-1z M4,22h1v1h-1z M6,22h1v1h-1z M10,22h1v1h-1z M12,22h1v1h-1z M15,22h1v1h-1z M17,22h1v1h-1z M19,22h1v1h-1z M20,22h1v1h-1z M22,22h1v1h-1z M24,22h1v1h-1z M26,22h1v1h-1z M27,22h1v1h-1z M28,22h1v1h-1z M29,22h1v1h-1z M31,22h1v1h-1z M33,22h1v1h-1z M35,22h1v1h-1z M4,23h1v1h-1z M8,23h1v1h-1z M15,23h1v1h-1z M16,23h1v1h-1z M17,23h1v1h-1z M19,23h1v1h-1z M20,23h1v1h-1z M21,23h1v1h-1z M24,23h1v1h-1z M25,23h1v1h-1z M27,23h1v1h-1z M28,23h1v1h-1z M29,23h1v1h-1z M31,23h1v1h-1z M35,23h1v1h-1z M4,24h1v1h-1z M7,24h1v1h-1z M10,24h1v1h-1z M13,24h1v1h-1z M16,24h1v1h-1z M17,24h1v1h-1z M20,24h1v1h-1z M21,24h1v1h-1z M22,24h1v1h-1z M23,24h1v1h-1z M24,24h1v1h-1z M25,24h1v1h-1z M28,24h1v1h-1z M30,24h1v1h-1z M31,24h1v1h-1z M32,24h1v1h-1z M33,24h1v1h-1z M35,24h1v1h-1z M4,25h1v1h-1z M7,25h1v1h-1z M9,25h1v1h-1z M13,25h1v1h-1z M14,25h1v1h-1z M16,25h1v1h-1z M18,25h1v1h-1z M19,25h1v1h-1z M21,25h1v1h-1z M26,25h1v1h-1z M31,25h1v1h-1z M33,25h1v1h-1z M35,25h1v1h-1z M8,26h1v1h-1z M10,26h1v1h-1z M12,26h1v1h-1z M13,26h1v1h-1z M14,26h1v1h-1z M15,26h1v1h-1z M16,26h1v1h-1z M18,26h1v1h-1z M19,26h1v1h-1z M22,26h1v1h-1z M25,26h1v1h-1z M26,26h1v1h-1z M27,26h1v1h-1z M28,26h1v1h-1z M32,26h1v1h-1z M34,26h1v1h-1z M35,26h1v1h-1z M7,27h1v1h-1z M8,27h1v1h-1z M9,27h1v1h-1z M12,27h1v1h-1z M13,27h1v1h-1z M14,27h1v1h-1z M15,27h1v1h-1z M17,27h1v1h-1z M20,27h1v1h-1z M21,27h1v1h-1z M23,27h1v1h-1z M24,27h1v1h-1z M25,27h1v1h-1z M26,27h1v1h-1z M27,27h1v1h-1z M28,27h1v1h-1z M29,27h1v1h-1z M30,27h1v1h-1z M31,27h1v1h-1z M32,27h1v1h-1z M4,28h1v1h-1z M5,28h1v1h-1z M6,28h1v1h-1z M10,28h1v1h-1z M12,28h1v1h-1z M13,28h1v1h-1z M14,28h1v1h-1z M16,28h1v1h-1z M20,28h1v1h-1z M21,28h1v1h-1z M24,28h1v1h-1z M25,28h1v1h-1z M27,28h1v1h-1z M28,28h1v1h-1z M29,28h1v1h-1z M30,28h1v1h-1z M31,28h1v1h-1z M32,28h1v1h-1z M33,28h1v1h-1z M12,29h1v1h-1z M16,29h1v1h-1z M18,29h1v1h-1z M19,29h1v1h-1z M20,29h1v1h-1z M22,29h1v1h-1z M28,29h1v1h-1z M32,29h1v1h-1z M34,29h1v1h-1z M35,29h1v1h-1z M4,30h1v1h-1z M5,30h1v1h-1z M6,30h1v1h-1z M7,30h1v1h-1z M8,30h1v1h-1z M9,30h1v1h-1z M10,30h1v1h-1z M12,30h1v1h-1z M14,30h1v1h-1z M15,30h1v1h-1z M16,30h1v1h-1z M17,30h1v1h-1z M19,30h1v1h-1z M20,30h1v1h-1z M28,30h1v1h-1z M30,30h1v1h-1z M32,30h1v1h-1z M33,30h1v1h-1z M35,30h1v1h-1z M4,31h1v1h-1z M10,31h1v1h-1z M13,31h1v1h-1z M14,31h1v1h-1z M17,31h1v1h-1z M19,31h1v1h-1z M20,31h1v1h-1z M21,31h1v1h-1z M23,31h1v1h-1z M24,31h1v1h-1z M25,31h1v1h-1z M26,31h1v1h-1z M28,31h1v1h-1z M32,31h1v1h-1z M36,31h1v1h-1z M4,32h1v1h-1z M6,32h1v1h-1z M7,32h1v1h-1z M8,32h1v1h-1z M10,32h1v1h-1z M12,32h1v1h-1z M13,32h1v1h-1z M14,32h1v1h-1z M20,32h1v1h-1z M23,32h1v1h-1z M24,32h1v1h-1z M25,32h1v1h-1z M28,32h1v1h-1z M29,32h1v1h-1z M30,32h1v1h-1z M31,32h1v1h-1z M32,32h1v1h-1z M33,32h1v1h-1z M35,32h1v1h-1z M36,32h1v1h-1z M4,33h1v1h-1z M6,33h1v1h-1z M7,33h1v1h-1z M8,33h1v1h-1z M10,33h1v1h-1z M13,33h1v1h-1z M14,33h1v1h-1z M17,33h1v1h-1z M18,33h1v1h-1z M20,33h1v1h-1z M25,33h1v1h-1z M27,33h1v1h-1z M30,33h1v1h-1z M31,33h1v1h-1z M32,33h1v1h-1z M33,33h1v1h-1z M34,33h1v1h-1z M4,34h1v1h-1z M6,34h1v1h-1z M7,34h1v1h-1z M8,34h1v1h-1z M10,34h1v1h-1z M13,34h1v1h-1z M14,34h1v1h-1z M15,34h1v1h-1z M16,34h1v1h-1z M17,34h1v1h-1z M19,34h1v1h-1z M21,34h1v1h-1z M27,34h1v1h-1z M30,34h1v1h-1z M31,34h1v1h-1z M32,34h1v1h-1z M33,34h1v1h-1z M4,35h1v1h-1z M10,35h1v1h-1z M14,35h1v1h-1z M16,35h1v1h-1z M17,35h1v1h-1z M18,35h1v1h-1z M21,35h1v1h-1z M22,35h1v1h-1z M23,35h1v1h-1z M24,35h1v1h-1z M25,35h1v1h-1z M26,35h1v1h-1z M28,35h1v1h-1z M29,35h1v1h-1z M4,36h1v1h-1z M5,36h1v1h-1z M6,36h1v1h-1z M7,36h1v1h-1z M8,36h1v1h-1z M9,36h1v1h-1z M10,36h1v1h-1z M12,36h1v1h-1z M15,36h1v1h-1z M19,36h1v1h-1z M20,36h1v1h-1z M21,36h1v1h-1z M23,36h1v1h-1z M25,36h1v1h-1z M26,36h1v1h-1z M28,36h1v1h-1z M29,36h1v1h-1z M30,36h1v1h-1z M36,36h1v1h-1z" fill="#000000"/>
+
+  </svg>
+
+  <!-- Scan Prompt -->
+  <text x="300" y="706" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1e3a8a">Scan Upon Arrival to Verify Destination</text>
+
+  <!-- URL Strip -->
+  <rect x="36" y="724" width="528" height="34" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="300" y="746" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#475569">https://scetmapp.vercel.app/verify?target=F2_S36&amp;node=F2_S36</text>
+
+  <!-- Footer -->
+  <text x="300" y="788" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#64748b" letter-spacing="1">SCET CAMPUSPATH · OFFICIAL NAVIGATIONAL SIGNAGE</text>
+</svg>

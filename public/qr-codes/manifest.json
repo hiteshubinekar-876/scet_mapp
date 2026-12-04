@@ -4,7 +4,7 @@
     "name": "Main Entry Gate",
     "floor": 0,
     "category": "entrance",
-    "url": "http://localhost:3000/?node=GATE_MAIN",
+    "url": "https://scetmapp.vercel.app/?node=GATE_MAIN",
     "instructions": "Scan with your normal phone camera to open CampusPath directly and set your starting location.",
     "pngFile": "/qr-codes/gate_main.png",
     "svgFile": "/qr-codes/gate_main.svg"
@@ -14,7 +14,7 @@
     "name": "Main Gate",
     "floor": 0,
     "category": "entrance",
-    "url": "http://localhost:3000/?node=GATE",
+    "url": "https://scetmapp.vercel.app/?node=GATE",
     "instructions": "Scan with your normal phone camera to open CampusPath directly and set your starting location.",
     "pngFile": "/qr-codes/gate.png",
     "svgFile": "/qr-codes/gate.svg"
@@ -24,7 +24,7 @@
     "name": "Trust Office",
     "floor": 0,
     "category": "office",
-    "url": "http://localhost:3000/verify?target=G_TRUST&node=G_TRUST",
+    "url": "https://scetmapp.vercel.app/verify?target=G_TRUST&node=G_TRUST",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_trust.png",
     "svgFile": "/qr-codes/g_trust.svg"
@@ -34,7 +34,7 @@
     "name": "Admin Office",
     "floor": 0,
     "category": "office",
-    "url": "http://localhost:3000/verify?target=G_ADMIN&node=G_ADMIN",
+    "url": "https://scetmapp.vercel.app/verify?target=G_ADMIN&node=G_ADMIN",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_admin.png",
     "svgFile": "/qr-codes/g_admin.svg"
@@ -44,7 +44,7 @@
     "name": "Principal Office",
     "floor": 0,
     "category": "office",
-    "url": "http://localhost:3000/verify?target=G_PRINCIPAL&node=G_PRINCIPAL",
+    "url": "https://scetmapp.vercel.app/verify?target=G_PRINCIPAL&node=G_PRINCIPAL",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_principal.png",
     "svgFile": "/qr-codes/g_principal.svg"
@@ -54,7 +54,7 @@
     "name": "Reception",
     "floor": 0,
     "category": "office",
-    "url": "http://localhost:3000/verify?target=G_RECEPTION&node=G_RECEPTION",
+    "url": "https://scetmapp.vercel.app/verify?target=G_RECEPTION&node=G_RECEPTION",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_reception.png",
     "svgFile": "/qr-codes/g_reception.svg"
@@ -64,7 +64,7 @@
     "name": "CSE Lab",
     "floor": 0,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=G_CSE_LAB&node=G_CSE_LAB",
+    "url": "https://scetmapp.vercel.app/verify?target=G_CSE_LAB&node=G_CSE_LAB",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_cse_lab.png",
     "svgFile": "/qr-codes/g_cse_lab.svg"
@@ -74,7 +74,7 @@
     "name": "Main Lab",
     "floor": 0,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=G_MAIN_LAB&node=G_MAIN_LAB",
+    "url": "https://scetmapp.vercel.app/verify?target=G_MAIN_LAB&node=G_MAIN_LAB",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_main_lab.png",
     "svgFile": "/qr-codes/g_main_lab.svg"
@@ -84,7 +84,7 @@
     "name": "Community Lab",
     "floor": 0,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=G_COMMUNITY_LAB&node=G_COMMUNITY_LAB",
+    "url": "https://scetmapp.vercel.app/verify?target=G_COMMUNITY_LAB&node=G_COMMUNITY_LAB",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_community_lab.png",
     "svgFile": "/qr-codes/g_community_lab.svg"
@@ -94,7 +94,7 @@
     "name": "Ground Floor Restrooms",
     "floor": 0,
     "category": "restroom",
-    "url": "http://localhost:3000/verify?target=G_RESTROOM&node=G_RESTROOM",
+    "url": "https://scetmapp.vercel.app/verify?target=G_RESTROOM&node=G_RESTROOM",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_restroom.png",
     "svgFile": "/qr-codes/g_restroom.svg"
@@ -104,7 +104,7 @@
     "name": "West Stairs",
     "floor": 0,
     "category": "stair_lift",
-    "url": "http://localhost:3000/?node=G_STAIRS_WEST",
+    "url": "https://scetmapp.vercel.app/?node=G_STAIRS_WEST",
     "instructions": "Scan with phone camera to open website and route from this floor transition.",
     "pngFile": "/qr-codes/g_stairs_west.png",
     "svgFile": "/qr-codes/g_stairs_west.svg"
@@ -114,7 +114,7 @@
     "name": "Girls Common Room (GCR)",
     "floor": 0,
     "category": "classroom",
-    "url": "http://localhost:3000/verify?target=G_GCR&node=G_GCR",
+    "url": "https://scetmapp.vercel.app/verify?target=G_GCR&node=G_GCR",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_gcr.png",
     "svgFile": "/qr-codes/g_gcr.svg"
@@ -124,7 +124,7 @@
     "name": "Staff Room",
     "floor": 0,
     "category": "office",
-    "url": "http://localhost:3000/verify?target=G_STAFF_ROOM&node=G_STAFF_ROOM",
+    "url": "https://scetmapp.vercel.app/verify?target=G_STAFF_ROOM&node=G_STAFF_ROOM",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_staff_room.png",
     "svgFile": "/qr-codes/g_staff_room.svg"
@@ -134,7 +134,7 @@
     "name": "Electrical Lab",
     "floor": 0,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=G_ELEC_LAB&node=G_ELEC_LAB",
+    "url": "https://scetmapp.vercel.app/verify?target=G_ELEC_LAB&node=G_ELEC_LAB",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_elec_lab.png",
     "svgFile": "/qr-codes/g_elec_lab.svg"
@@ -144,7 +144,7 @@
     "name": "Sports Room",
     "floor": 0,
     "category": "classroom",
-    "url": "http://localhost:3000/verify?target=G_SPORTS&node=G_SPORTS",
+    "url": "https://scetmapp.vercel.app/verify?target=G_SPORTS&node=G_SPORTS",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_sports.png",
     "svgFile": "/qr-codes/g_sports.svg"
@@ -154,7 +154,7 @@
     "name": "Staff & Dept Block",
     "floor": 0,
     "category": "office",
-    "url": "http://localhost:3000/verify?target=G_STAFF_DEPT&node=G_STAFF_DEPT",
+    "url": "https://scetmapp.vercel.app/verify?target=G_STAFF_DEPT&node=G_STAFF_DEPT",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_staff_dept.png",
     "svgFile": "/qr-codes/g_staff_dept.svg"
@@ -164,7 +164,7 @@
     "name": "Book Shop",
     "floor": 0,
     "category": "classroom",
-    "url": "http://localhost:3000/verify?target=G_BOOK_SHOP&node=G_BOOK_SHOP",
+    "url": "https://scetmapp.vercel.app/verify?target=G_BOOK_SHOP&node=G_BOOK_SHOP",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_book_shop.png",
     "svgFile": "/qr-codes/g_book_shop.svg"
@@ -174,7 +174,7 @@
     "name": "Central Library",
     "floor": 0,
     "category": "classroom",
-    "url": "http://localhost:3000/verify?target=G_LIBRARY&node=G_LIBRARY",
+    "url": "https://scetmapp.vercel.app/verify?target=G_LIBRARY&node=G_LIBRARY",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_library.png",
     "svgFile": "/qr-codes/g_library.svg"
@@ -184,7 +184,7 @@
     "name": "Canteen",
     "floor": 0,
     "category": "classroom",
-    "url": "http://localhost:3000/verify?target=G_CANTEEN&node=G_CANTEEN",
+    "url": "https://scetmapp.vercel.app/verify?target=G_CANTEEN&node=G_CANTEEN",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_canteen.png",
     "svgFile": "/qr-codes/g_canteen.svg"
@@ -194,7 +194,7 @@
     "name": "Chemistry Lab",
     "floor": 0,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=G_CHEM_LAB&node=G_CHEM_LAB",
+    "url": "https://scetmapp.vercel.app/verify?target=G_CHEM_LAB&node=G_CHEM_LAB",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_chem_lab.png",
     "svgFile": "/qr-codes/g_chem_lab.svg"
@@ -204,7 +204,7 @@
     "name": "Graphics Lab",
     "floor": 0,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=G_GRAPHICS_LAB&node=G_GRAPHICS_LAB",
+    "url": "https://scetmapp.vercel.app/verify?target=G_GRAPHICS_LAB&node=G_GRAPHICS_LAB",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_graphics_lab.png",
     "svgFile": "/qr-codes/g_graphics_lab.svg"
@@ -214,7 +214,7 @@
     "name": "Automobile Lab",
     "floor": 0,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=G_AUTO_LAB&node=G_AUTO_LAB",
+    "url": "https://scetmapp.vercel.app/verify?target=G_AUTO_LAB&node=G_AUTO_LAB",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_auto_lab.png",
     "svgFile": "/qr-codes/g_auto_lab.svg"
@@ -224,7 +224,7 @@
     "name": "Design Lab",
     "floor": 0,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=G_DESIGN_LAB&node=G_DESIGN_LAB",
+    "url": "https://scetmapp.vercel.app/verify?target=G_DESIGN_LAB&node=G_DESIGN_LAB",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/g_design_lab.png",
     "svgFile": "/qr-codes/g_design_lab.svg"
@@ -234,7 +234,7 @@
     "name": "Ground Stairs",
     "floor": 0,
     "category": "stair_lift",
-    "url": "http://localhost:3000/?node=G_STAIRS",
+    "url": "https://scetmapp.vercel.app/?node=G_STAIRS",
     "instructions": "Scan with phone camera to open website and route from this floor transition.",
     "pngFile": "/qr-codes/g_stairs.png",
     "svgFile": "/qr-codes/g_stairs.svg"
@@ -244,7 +244,7 @@
     "name": "Ground Elevator",
     "floor": 0,
     "category": "stair_lift",
-    "url": "http://localhost:3000/?node=G_LIFT",
+    "url": "https://scetmapp.vercel.app/?node=G_LIFT",
     "instructions": "Scan with phone camera to open website and route from this floor transition.",
     "pngFile": "/qr-codes/g_lift.png",
     "svgFile": "/qr-codes/g_lift.svg"
@@ -254,7 +254,7 @@
     "name": "Ground Main Corridor Junction",
     "floor": 0,
     "category": "junction",
-    "url": "http://localhost:3000/?node=G_J1",
+    "url": "https://scetmapp.vercel.app/?node=G_J1",
     "instructions": "Scan with phone camera at this corridor junction to reset your starting position.",
     "pngFile": "/qr-codes/g_j1.png",
     "svgFile": "/qr-codes/g_j1.svg"
@@ -264,7 +264,7 @@
     "name": "Ground West Corridor",
     "floor": 0,
     "category": "junction",
-    "url": "http://localhost:3000/?node=G_CORR_WEST",
+    "url": "https://scetmapp.vercel.app/?node=G_CORR_WEST",
     "instructions": "Scan with phone camera at this corridor junction to reset your starting position.",
     "pngFile": "/qr-codes/g_corr_west.png",
     "svgFile": "/qr-codes/g_corr_west.svg"
@@ -274,7 +274,7 @@
     "name": "Ground North Corridor",
     "floor": 0,
     "category": "junction",
-    "url": "http://localhost:3000/?node=G_CORR_NORTH",
+    "url": "https://scetmapp.vercel.app/?node=G_CORR_NORTH",
     "instructions": "Scan with phone camera at this corridor junction to reset your starting position.",
     "pngFile": "/qr-codes/g_corr_north.png",
     "svgFile": "/qr-codes/g_corr_north.svg"
@@ -284,7 +284,7 @@
     "name": "Ground East Corridor",
     "floor": 0,
     "category": "junction",
-    "url": "http://localhost:3000/?node=G_CORR_EAST",
+    "url": "https://scetmapp.vercel.app/?node=G_CORR_EAST",
     "instructions": "Scan with phone camera at this corridor junction to reset your starting position.",
     "pngFile": "/qr-codes/g_corr_east.png",
     "svgFile": "/qr-codes/g_corr_east.svg"
@@ -294,7 +294,7 @@
     "name": "Room F-16 (Geotech Lab)",
     "floor": 1,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=F1_F16&node=F1_F16",
+    "url": "https://scetmapp.vercel.app/verify?target=F1_F16&node=F1_F16",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f1_f16.png",
     "svgFile": "/qr-codes/f1_f16.svg"
@@ -304,7 +304,7 @@
     "name": "Room F-17 (Surveying Lab)",
     "floor": 1,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=F1_F17&node=F1_F17",
+    "url": "https://scetmapp.vercel.app/verify?target=F1_F17&node=F1_F17",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f1_f17.png",
     "svgFile": "/qr-codes/f1_f17.svg"
@@ -314,7 +314,7 @@
     "name": "Room F-18 (Structural Analysis Lab)",
     "floor": 1,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=F1_F18&node=F1_F18",
+    "url": "https://scetmapp.vercel.app/verify?target=F1_F18&node=F1_F18",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f1_f18.png",
     "svgFile": "/qr-codes/f1_f18.svg"
@@ -324,7 +324,7 @@
     "name": "Room F-21 (Engg Mechanics Lab)",
     "floor": 1,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=F1_F21&node=F1_F21",
+    "url": "https://scetmapp.vercel.app/verify?target=F1_F21&node=F1_F21",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f1_f21.png",
     "svgFile": "/qr-codes/f1_f21.svg"
@@ -334,7 +334,7 @@
     "name": "Room F-20 (Class Room [CE])",
     "floor": 1,
     "category": "classroom",
-    "url": "http://localhost:3000/verify?target=F1_F20&node=F1_F20",
+    "url": "https://scetmapp.vercel.app/verify?target=F1_F20&node=F1_F20",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f1_f20.png",
     "svgFile": "/qr-codes/f1_f20.svg"
@@ -344,7 +344,7 @@
     "name": "Room F-19 (Class Room [CE])",
     "floor": 1,
     "category": "classroom",
-    "url": "http://localhost:3000/verify?target=F1_F19&node=F1_F19",
+    "url": "https://scetmapp.vercel.app/verify?target=F1_F19&node=F1_F19",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f1_f19.png",
     "svgFile": "/qr-codes/f1_f19.svg"
@@ -354,7 +354,7 @@
     "name": "Room F-22 (Concrete Tech & Transportation Lab)",
     "floor": 1,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=F1_F22&node=F1_F22",
+    "url": "https://scetmapp.vercel.app/verify?target=F1_F22&node=F1_F22",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f1_f22.png",
     "svgFile": "/qr-codes/f1_f22.svg"
@@ -364,7 +364,7 @@
     "name": "Room F-24 (Civil Head & Dept Office)",
     "floor": 1,
     "category": "office",
-    "url": "http://localhost:3000/verify?target=F1_F24&node=F1_F24",
+    "url": "https://scetmapp.vercel.app/verify?target=F1_F24&node=F1_F24",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f1_f24.png",
     "svgFile": "/qr-codes/f1_f24.svg"
@@ -374,7 +374,7 @@
     "name": "Room F-23 (Engg Geology Lab)",
     "floor": 1,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=F1_F23&node=F1_F23",
+    "url": "https://scetmapp.vercel.app/verify?target=F1_F23&node=F1_F23",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f1_f23.png",
     "svgFile": "/qr-codes/f1_f23.svg"
@@ -384,7 +384,7 @@
     "name": "Room F-25 (Class Room [CE])",
     "floor": 1,
     "category": "classroom",
-    "url": "http://localhost:3000/verify?target=F1_F25&node=F1_F25",
+    "url": "https://scetmapp.vercel.app/verify?target=F1_F25&node=F1_F25",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f1_f25.png",
     "svgFile": "/qr-codes/f1_f25.svg"
@@ -394,7 +394,7 @@
     "name": "Room F-26 (Environmental Engg Lab)",
     "floor": 1,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=F1_F26&node=F1_F26",
+    "url": "https://scetmapp.vercel.app/verify?target=F1_F26&node=F1_F26",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f1_f26.png",
     "svgFile": "/qr-codes/f1_f26.svg"
@@ -404,7 +404,7 @@
     "name": "First Floor Elevator",
     "floor": 1,
     "category": "stair_lift",
-    "url": "http://localhost:3000/?node=F1_LIFT",
+    "url": "https://scetmapp.vercel.app/?node=F1_LIFT",
     "instructions": "Scan with phone camera to open website and route from this floor transition.",
     "pngFile": "/qr-codes/f1_lift.png",
     "svgFile": "/qr-codes/f1_lift.svg"
@@ -414,7 +414,7 @@
     "name": "First Floor Stairs",
     "floor": 1,
     "category": "stair_lift",
-    "url": "http://localhost:3000/?node=F1_STAIRS",
+    "url": "https://scetmapp.vercel.app/?node=F1_STAIRS",
     "instructions": "Scan with phone camera to open website and route from this floor transition.",
     "pngFile": "/qr-codes/f1_stairs.png",
     "svgFile": "/qr-codes/f1_stairs.svg"
@@ -424,7 +424,7 @@
     "name": "Room F-27 (Boys Toilet)",
     "floor": 1,
     "category": "restroom",
-    "url": "http://localhost:3000/verify?target=F1_F27&node=F1_F27",
+    "url": "https://scetmapp.vercel.app/verify?target=F1_F27&node=F1_F27",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f1_f27.png",
     "svgFile": "/qr-codes/f1_f27.svg"
@@ -434,7 +434,7 @@
     "name": "Room F-28 (Girls Toilet)",
     "floor": 1,
     "category": "restroom",
-    "url": "http://localhost:3000/verify?target=F1_F28&node=F1_F28",
+    "url": "https://scetmapp.vercel.app/verify?target=F1_F28&node=F1_F28",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f1_f28.png",
     "svgFile": "/qr-codes/f1_f28.svg"
@@ -444,7 +444,7 @@
     "name": "First Floor Main Junction",
     "floor": 1,
     "category": "junction",
-    "url": "http://localhost:3000/?node=F1_J1",
+    "url": "https://scetmapp.vercel.app/?node=F1_J1",
     "instructions": "Scan with phone camera at this corridor junction to reset your starting position.",
     "pngFile": "/qr-codes/f1_j1.png",
     "svgFile": "/qr-codes/f1_j1.svg"
@@ -454,7 +454,7 @@
     "name": "First Floor North-West Corridor",
     "floor": 1,
     "category": "junction",
-    "url": "http://localhost:3000/?node=F1_CORR_WEST",
+    "url": "https://scetmapp.vercel.app/?node=F1_CORR_WEST",
     "instructions": "Scan with phone camera at this corridor junction to reset your starting position.",
     "pngFile": "/qr-codes/f1_corr_west.png",
     "svgFile": "/qr-codes/f1_corr_west.svg"
@@ -464,7 +464,7 @@
     "name": "Room S-20 (Advance Digital System Design & Project Lab)",
     "floor": 2,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=F2_S20&node=F2_S20",
+    "url": "https://scetmapp.vercel.app/verify?target=F2_S20&node=F2_S20",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f2_s20.png",
     "svgFile": "/qr-codes/f2_s20.svg"
@@ -474,7 +474,7 @@
     "name": "Room S-19 (Seminar Hall)",
     "floor": 2,
     "category": "classroom",
-    "url": "http://localhost:3000/verify?target=F2_S19&node=F2_S19",
+    "url": "https://scetmapp.vercel.app/verify?target=F2_S19&node=F2_S19",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f2_s19.png",
     "svgFile": "/qr-codes/f2_s19.svg"
@@ -484,7 +484,7 @@
     "name": "Second Floor Stairs",
     "floor": 2,
     "category": "stair_lift",
-    "url": "http://localhost:3000/?node=F2_STAIRS",
+    "url": "https://scetmapp.vercel.app/?node=F2_STAIRS",
     "instructions": "Scan with phone camera to open website and route from this floor transition.",
     "pngFile": "/qr-codes/f2_stairs.png",
     "svgFile": "/qr-codes/f2_stairs.svg"
@@ -494,7 +494,7 @@
     "name": "Second Floor Elevator",
     "floor": 2,
     "category": "stair_lift",
-    "url": "http://localhost:3000/?node=F2_LIFT",
+    "url": "https://scetmapp.vercel.app/?node=F2_LIFT",
     "instructions": "Scan with phone camera to open website and route from this floor transition.",
     "pngFile": "/qr-codes/f2_lift.png",
     "svgFile": "/qr-codes/f2_lift.svg"
@@ -504,7 +504,7 @@
     "name": "Room S-32 (Gents Toilet)",
     "floor": 2,
     "category": "restroom",
-    "url": "http://localhost:3000/verify?target=F2_S32&node=F2_S32",
+    "url": "https://scetmapp.vercel.app/verify?target=F2_S32&node=F2_S32",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f2_s32.png",
     "svgFile": "/qr-codes/f2_s32.svg"
@@ -514,7 +514,7 @@
     "name": "Room S-33 (Ladies Toilet)",
     "floor": 2,
     "category": "restroom",
-    "url": "http://localhost:3000/verify?target=F2_S33&node=F2_S33",
+    "url": "https://scetmapp.vercel.app/verify?target=F2_S33&node=F2_S33",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f2_s33.png",
     "svgFile": "/qr-codes/f2_s33.svg"
@@ -524,7 +524,7 @@
     "name": "Room S-35 (Class Room)",
     "floor": 2,
     "category": "classroom",
-    "url": "http://localhost:3000/verify?target=F2_S35&node=F2_S35",
+    "url": "https://scetmapp.vercel.app/verify?target=F2_S35&node=F2_S35",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f2_s35.png",
     "svgFile": "/qr-codes/f2_s35.svg"
@@ -534,7 +534,7 @@
     "name": "Room S-34 (Computer Lab / ODPPS & Software Workshop)",
     "floor": 2,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=F2_S34&node=F2_S34",
+    "url": "https://scetmapp.vercel.app/verify?target=F2_S34&node=F2_S34",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f2_s34.png",
     "svgFile": "/qr-codes/f2_s34.svg"
@@ -544,7 +544,7 @@
     "name": "Room S-37 (Head & Dept Office)",
     "floor": 2,
     "category": "office",
-    "url": "http://localhost:3000/verify?target=F2_S37&node=F2_S37",
+    "url": "https://scetmapp.vercel.app/verify?target=F2_S37&node=F2_S37",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f2_s37.png",
     "svgFile": "/qr-codes/f2_s37.svg"
@@ -554,7 +554,7 @@
     "name": "Room S-36 (Class Room)",
     "floor": 2,
     "category": "classroom",
-    "url": "http://localhost:3000/verify?target=F2_S36&node=F2_S36",
+    "url": "https://scetmapp.vercel.app/verify?target=F2_S36&node=F2_S36",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f2_s36.png",
     "svgFile": "/qr-codes/f2_s36.svg"
@@ -564,7 +564,7 @@
     "name": "Room S-38 (Class Room)",
     "floor": 2,
     "category": "classroom",
-    "url": "http://localhost:3000/verify?target=F2_S38&node=F2_S38",
+    "url": "https://scetmapp.vercel.app/verify?target=F2_S38&node=F2_S38",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f2_s38.png",
     "svgFile": "/qr-codes/f2_s38.svg"
@@ -574,7 +574,7 @@
     "name": "Room S-39 (Digital Circuit & DSP Lab)",
     "floor": 2,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=F2_S39&node=F2_S39",
+    "url": "https://scetmapp.vercel.app/verify?target=F2_S39&node=F2_S39",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f2_s39.png",
     "svgFile": "/qr-codes/f2_s39.svg"
@@ -584,7 +584,7 @@
     "name": "Room S-40 (Electronics Devices & Workshop Lab)",
     "floor": 2,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=F2_S40&node=F2_S40",
+    "url": "https://scetmapp.vercel.app/verify?target=F2_S40&node=F2_S40",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f2_s40.png",
     "svgFile": "/qr-codes/f2_s40.svg"
@@ -594,7 +594,7 @@
     "name": "Room S-41 (Comm Electronics & Digital Comm Lab)",
     "floor": 2,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=F2_S41&node=F2_S41",
+    "url": "https://scetmapp.vercel.app/verify?target=F2_S41&node=F2_S41",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f2_s41.png",
     "svgFile": "/qr-codes/f2_s41.svg"
@@ -604,7 +604,7 @@
     "name": "Room S-42 (Analog Circuit & DSP Lab)",
     "floor": 2,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=F2_S42&node=F2_S42",
+    "url": "https://scetmapp.vercel.app/verify?target=F2_S42&node=F2_S42",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f2_s42.png",
     "svgFile": "/qr-codes/f2_s42.svg"
@@ -614,7 +614,7 @@
     "name": "Room S-43 (Microprocessor & Network Lab)",
     "floor": 2,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=F2_S43&node=F2_S43",
+    "url": "https://scetmapp.vercel.app/verify?target=F2_S43&node=F2_S43",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f2_s43.png",
     "svgFile": "/qr-codes/f2_s43.svg"
@@ -624,7 +624,7 @@
     "name": "Room S-44 (TV Engg & Microwave/Radar Lab)",
     "floor": 2,
     "category": "lab",
-    "url": "http://localhost:3000/verify?target=F2_S44&node=F2_S44",
+    "url": "https://scetmapp.vercel.app/verify?target=F2_S44&node=F2_S44",
     "instructions": "Scan with the in-app camera scanner upon arrival outside this location to verify your destination.",
     "pngFile": "/qr-codes/f2_s44.png",
     "svgFile": "/qr-codes/f2_s44.svg"
@@ -634,7 +634,7 @@
     "name": "Second Floor Main Junction",
     "floor": 2,
     "category": "junction",
-    "url": "http://localhost:3000/?node=F2_J1",
+    "url": "https://scetmapp.vercel.app/?node=F2_J1",
     "instructions": "Scan with phone camera at this corridor junction to reset your starting position.",
     "pngFile": "/qr-codes/f2_j1.png",
     "svgFile": "/qr-codes/f2_j1.svg"
@@ -644,7 +644,7 @@
     "name": "Second Floor North Corridor",
     "floor": 2,
     "category": "junction",
-    "url": "http://localhost:3000/?node=F2_CORR_NORTH",
+    "url": "https://scetmapp.vercel.app/?node=F2_CORR_NORTH",
     "instructions": "Scan with phone camera at this corridor junction to reset your starting position.",
     "pngFile": "/qr-codes/f2_corr_north.png",
     "svgFile": "/qr-codes/f2_corr_north.svg"

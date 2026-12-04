@@ -23,6 +23,12 @@ import {
   normalizeBaseUrl,
   isLocalOrPrivateUrl,
 } from '../lib/qr-generator';
+import {
+  translations,
+  LANGUAGE_LABELS,
+  Language,
+  getStoredLanguage,
+} from '../lib/i18n';
 
 let passed = 0;
 let failed = 0;
@@ -80,18 +86,37 @@ async function runAllTests() {
   const mainGate = getNode('GATE');
   assert(Boolean(mainGate && mainGate.floor === 0), 'Ground entrance checkpoint (GATE) exists on Floor 0');
 
-  const roomS34 = getNode('F1_S34');
-  assert(Boolean(roomS34 && roomS34.floor === 1), 'First floor target (F1_S34) exists on Floor 1');
+  const roomF16 = getNode('F1_F16');
+  assert(Boolean(roomF16 && roomF16.floor === 1), 'First floor target (F1_F16) exists on Floor 1');
 
-  // Alias lookup tests
-  assert(getNode('S34')?.id === 'F1_S34', 'Alias "S34" correctly resolves to "F1_S34"');
-  assert(getNode('ROOM_S34')?.id === 'F1_S34', 'Alias "ROOM_S34" correctly resolves to "F1_S34"');
-  assert(getNode('F16')?.id === 'G_F16', 'Alias "F16" correctly resolves to "G_F16"');
-  assert(getNode('201')?.id === 'F2_LAB', 'Alias "201" correctly resolves to "F2_LAB"');
+  const roomS34 = getNode('F2_S34');
+  assert(Boolean(roomS34 && roomS34.floor === 2), 'Second floor target (F2_S34) exists on Floor 2');
+
+  // Every node reachable from GATE_MAIN in both normal and accessible modes
+  const allReachableNormal = nodes.every((n) => shortestPath('GATE_MAIN', n.id, false).length > 0);
+  assert(allReachableNormal, `All ${nodes.length} nodes are reachable from GATE_MAIN`);
+
+  const allReachableAccessible = nodes.every((n) => shortestPath('GATE_MAIN', n.id, true).length > 0);
+  assert(allReachableAccessible, `All ${nodes.length} nodes are reachable from GATE_MAIN in accessible mode`);
+
+  // Legacy & physical signage alias lookup tests
+  assert(getNode('S34')?.id === 'F2_S34', 'Alias "S34" correctly resolves to "F2_S34"');
+  assert(getNode('ROOM_S34')?.id === 'F2_S34', 'Alias "ROOM_S34" correctly resolves to "F2_S34"');
+  assert(getNode('F1_S34')?.id === 'F2_S34', 'Legacy alias "F1_S34" correctly resolves to "F2_S34"');
+  assert(getNode('F2_LAB')?.id === 'F2_S34', 'Legacy alias "F2_LAB" correctly resolves to "F2_S34"');
+  assert(getNode('201')?.id === 'F2_S34', 'Alias "201" correctly resolves to "F2_S34"');
+  assert(getNode('F16')?.id === 'F1_F16', 'Alias "F16" correctly resolves to "F1_F16"');
+  assert(getNode('G_F16')?.id === 'F1_F16', 'Legacy alias "G_F16" correctly resolves to "F1_F16"');
+  assert(getNode('G_F21')?.id === 'F1_F21', 'Legacy alias "G_F21" correctly resolves to "F1_F21"');
+  assert(getNode('F1_S36')?.id === 'F2_S36', 'Legacy alias "F1_S36" correctly resolves to "F2_S36"');
+  assert(getNode('F2_LAB_204')?.id === 'F2_S20', 'Legacy alias "F2_LAB_204" correctly resolves to "F2_S20"');
+  assert(getNode('F2_LIBRARY')?.id === 'G_LIBRARY', 'Legacy alias "F2_LIBRARY" correctly resolves to "G_LIBRARY"');
+  assert(getNode('F1_DEPT_CS')?.id === 'F2_S37', 'Legacy alias "F1_DEPT_CS" correctly resolves to "F2_S37"');
+  assert(getNode('F1_RESTROOM')?.id === 'F1_F28', 'Legacy alias "F1_RESTROOM" correctly resolves to "F1_F28"');
   assert(getNode('NON_EXISTENT_XYZ') === undefined, 'Non-existent node lookup returns undefined');
 
   // edgeBetween normalization
-  const normEdge = edgeBetween('S34', 'F1_J1');
+  const normEdge = edgeBetween('S34', 'F2_S35');
   assert(Boolean(normEdge && normEdge.distance > 0), 'edgeBetween normalizes node aliases');
 
   // ==========================================================================
@@ -100,21 +125,21 @@ async function runAllTests() {
   console.log('\n[Suite 3: Dijkstra Pathfinding Engine]');
 
   // 1. Same-floor route
-  const sameFloorPath = shortestPath('GATE_MAIN', 'G_F16', false);
+  const sameFloorPath = shortestPath('GATE_MAIN', 'G_LIBRARY', false);
   assert(
-    sameFloorPath.length >= 2 && sameFloorPath[0] === 'GATE_MAIN' && sameFloorPath.at(-1) === 'G_F16',
-    'Scenario 1: Same-floor navigation (GATE_MAIN -> G_F16)'
+    sameFloorPath.length >= 2 && sameFloorPath[0] === 'GATE_MAIN' && sameFloorPath.at(-1) === 'G_LIBRARY',
+    'Scenario 1: Same-floor navigation (GATE_MAIN -> G_LIBRARY)'
   );
 
   // 2. Multi-floor route (Floor 0 -> Floor 1)
-  const multiFloorPath1 = shortestPath('GATE_MAIN', 'F1_S34', false);
+  const multiFloorPath1 = shortestPath('GATE_MAIN', 'F1_F16', false);
   assert(
     multiFloorPath1.includes('G_STAIRS') && multiFloorPath1.includes('F1_STAIRS'),
     'Scenario 2: Multi-floor navigation (Floor 0 -> Floor 1) traverses stairs'
   );
 
   // 3. Multi-floor route (Floor 0 -> Floor 2)
-  const multiFloorPath2 = shortestPath('GATE_MAIN', 'F2_LAB', false);
+  const multiFloorPath2 = shortestPath('GATE_MAIN', 'F2_S34', false);
   assert(
     multiFloorPath2.includes('F1_STAIRS') && multiFloorPath2.includes('F2_STAIRS'),
     'Scenario 3: Multi-floor navigation (Floor 0 -> Floor 2) traverses intermediate Floor 1 landing'
@@ -126,9 +151,13 @@ async function runAllTests() {
 
   // 5. Alternative path when shortest edge is removed
   const edgesWithoutMainCorridor = edges.filter(
-    (e) => !(e.a === 'GATE_MAIN' && e.b === 'G_J1') && !(e.a === 'G_J1' && e.b === 'GATE_MAIN')
+    (e) =>
+      !(e.a === 'GATE_MAIN' && e.b === 'G_J1') &&
+      !(e.a === 'G_J1' && e.b === 'GATE_MAIN') &&
+      !(e.a === 'GATE' && e.b === 'G_J1') &&
+      !(e.a === 'G_J1' && e.b === 'GATE')
   );
-  const altPath = shortestPath('GATE_MAIN', 'G_F16', false, nodes, edgesWithoutMainCorridor);
+  const altPath = shortestPath('GATE_MAIN', 'G_LIBRARY', false, nodes, edgesWithoutMainCorridor);
   assert(
     altPath.length > 0 && altPath.includes('G_CORR_WEST'),
     'Scenario 5: Alternative path found when direct corridor edge is blocked'
@@ -143,13 +172,13 @@ async function runAllTests() {
   assert(unreachablePath.length === 0, 'Scenario 6: Unreachable destination returns empty path');
 
   // 7. Invalid source node
-  assert(shortestPath('INVALID_SRC', 'G_F16').length === 0, 'Scenario 7: Invalid source node returns empty path');
+  assert(shortestPath('INVALID_SRC', 'F1_F16').length === 0, 'Scenario 7: Invalid source node returns empty path');
 
   // 8. Invalid destination node
   assert(shortestPath('GATE_MAIN', 'INVALID_DEST').length === 0, 'Scenario 8: Invalid destination node returns empty path');
 
   // 9. Missing source node (empty string)
-  assert(shortestPath('', 'G_F16').length === 0, 'Scenario 9: Empty source node returns empty path');
+  assert(shortestPath('', 'F1_F16').length === 0, 'Scenario 9: Empty source node returns empty path');
 
   // 10. Missing destination node (empty string)
   assert(shortestPath('GATE_MAIN', '').length === 0, 'Scenario 10: Empty destination node returns empty path');
@@ -158,17 +187,17 @@ async function runAllTests() {
   const sameNodePath = shortestPath('GATE_MAIN', 'GATE_MAIN');
   assert(sameNodePath.length === 1 && sameNodePath[0] === 'GATE_MAIN', 'Scenario 11: Start == Destination returns single-node path');
 
-  // 12. Start equals Destination with alias (e.g. S34 -> F1_S34)
-  const aliasSamePath = shortestPath('S34', 'F1_S34');
-  assert(aliasSamePath.length === 1 && aliasSamePath[0] === 'F1_S34', 'Scenario 12: Start alias == Destination canonical ID returns single-node path');
+  // 12. Start equals Destination with alias (e.g. S34 -> F2_S34)
+  const aliasSamePath = shortestPath('S34', 'F2_S34');
+  assert(aliasSamePath.length === 1 && aliasSamePath[0] === 'F2_S34', 'Scenario 12: Start alias == Destination canonical ID returns single-node path');
 
   // 13. Shortest path with alias destination (GATE_MAIN -> 'S34')
   const aliasDestPath = shortestPath('GATE_MAIN', 'S34');
-  assert(aliasDestPath.length > 2 && aliasDestPath.at(-1) === 'F1_S34', 'Scenario 13: Alias destination resolves and completes path (GATE_MAIN -> S34)');
+  assert(aliasDestPath.length > 2 && aliasDestPath.at(-1) === 'F2_S34', 'Scenario 13: Alias destination resolves and completes path (GATE_MAIN -> S34)');
 
   // 14. Shortest path with alias source ('S34' -> GATE_MAIN)
   const aliasSrcPath = shortestPath('S34', 'GATE_MAIN');
-  assert(aliasSrcPath.length > 2 && aliasSrcPath[0] === 'F1_S34', 'Scenario 14: Alias source resolves and completes reverse path (S34 -> GATE_MAIN)');
+  assert(aliasSrcPath.length > 2 && aliasSrcPath[0] === 'F2_S34', 'Scenario 14: Alias source resolves and completes reverse path (S34 -> GATE_MAIN)');
 
   // 15. Duplicate edge handling
   const duplicateEdges: Edge[] = [
@@ -190,7 +219,7 @@ async function runAllTests() {
   assert(negPath.length === 0, 'Scenario 16: Negative edge distance safely ignored without infinite loop');
 
   // 17. Accessibility mode: Lift enabled route vs. stairs
-  const accessiblePath = shortestPath('GATE_MAIN', 'F1_S34', true);
+  const accessiblePath = shortestPath('GATE_MAIN', 'F1_F16', true);
   assert(
     accessiblePath.length > 0 && accessiblePath.includes('G_LIFT') && !accessiblePath.includes('G_STAIRS'),
     'Scenario 17: Accessibility mode avoids stairs and uses elevator'
@@ -325,7 +354,7 @@ async function runAllTests() {
   console.log('\n[Suite 6: Destination Verification Engine]');
 
   // 1. Exact match scenario
-  const matchRes = verifyDestinationQr('F1_S34', 'F1_S34', nodes);
+  const matchRes = verifyDestinationQr('F2_S34', 'F2_S34', nodes);
   assert(matchRes.status === 'MATCH', 'Verify 1: Exact match status is MATCH');
   assert(
     matchRes.message === 'Congratulations! You have reached your destination.',
@@ -333,35 +362,37 @@ async function runAllTests() {
   );
 
   // 2. Exact match using URL with target parameter
-  const matchUrlRes = verifyDestinationQr('https://campuspath.edu/verify?target=F1_S34', 'F1_S34', nodes);
-  assert(matchUrlRes.status === 'MATCH', 'Verify 3: URL encoding ?target=F1_S34 matches expected target');
+  const matchUrlRes = verifyDestinationQr('https://campuspath.edu/verify?target=F2_S34', 'F2_S34', nodes);
+  assert(matchUrlRes.status === 'MATCH', 'Verify 3: URL encoding ?target=F2_S34 matches expected target');
 
-  // 3. Alias match scenario (S34 matches F1_S34)
-  const aliasMatchRes = verifyDestinationQr('S34', 'F1_S34', nodes);
-  assert(aliasMatchRes.status === 'MATCH', 'Verify 4: Room alias "S34" matches canonical target "F1_S34"');
+  // 3. Alias match scenario (S34 & legacy F1_S34 match F2_S34)
+  const aliasMatchRes = verifyDestinationQr('S34', 'F2_S34', nodes);
+  assert(aliasMatchRes.status === 'MATCH', 'Verify 4: Room alias "S34" matches canonical target "F2_S34"');
+  const legacyAliasMatchRes = verifyDestinationQr('F1_S34', 'F2_S34', nodes);
+  assert(legacyAliasMatchRes.status === 'MATCH', 'Verify 4b: Legacy QR ID "F1_S34" matches canonical target "F2_S34"');
 
   // 4. Mismatch scenario (Wrong room)
-  const mismatchRes = verifyDestinationQr('F1_S36', 'F1_S34', nodes);
+  const mismatchRes = verifyDestinationQr('F2_S36', 'F2_S34', nodes);
   assert(mismatchRes.status === 'MISMATCH', 'Verify 5: Different room reports MISMATCH');
   assert(
     mismatchRes.message === 'Wrong destination. Please check your classroom.',
     'Verify 6: Mismatch returns required string: "Wrong destination. Please check your classroom."'
   );
   assert(
-    mismatchRes.scannedId === 'F1_S36' && mismatchRes.targetId === 'F1_S34',
+    mismatchRes.scannedId === 'F2_S36' && mismatchRes.targetId === 'F2_S34',
     'Verify 7: Mismatch preserves both scanned and target IDs'
   );
 
   // 5. Unknown room ID
-  const unknownRes = verifyDestinationQr('UNKNOWN_ROOM_999', 'F1_S34', nodes);
+  const unknownRes = verifyDestinationQr('UNKNOWN_ROOM_999', 'F2_S34', nodes);
   assert(unknownRes.status === 'UNKNOWN_SCANNED', 'Verify 8: Unknown room code reports UNKNOWN_SCANNED');
 
   // 6. Invalid / empty format
-  const invalidRes = verifyDestinationQr('', 'F1_S34', nodes);
+  const invalidRes = verifyDestinationQr('', 'F2_S34', nodes);
   assert(invalidRes.status === 'INVALID_FORMAT', 'Verify 9: Empty payload reports INVALID_FORMAT');
 
   // 7. No target supplied
-  const noTargetRes = verifyDestinationQr('F1_S34', '', nodes);
+  const noTargetRes = verifyDestinationQr('F2_S34', '', nodes);
   assert(noTargetRes.status === 'NO_TARGET', 'Verify 10: Missing target reports NO_TARGET');
 
   // ==========================================================================
@@ -377,9 +408,9 @@ async function runAllTests() {
     'Entrance signage contains direct website URL: https://campuspath.edu/?node=GATE_MAIN'
   );
 
-  const roomSign = directory.find((s) => s.nodeId === 'F1_S34');
+  const roomSign = directory.find((s) => s.nodeId === 'F2_S34');
   assert(
-    Boolean(roomSign && roomSign.url.includes('/verify?target=F1_S34')),
+    Boolean(roomSign && roomSign.url.includes('/verify?target=F2_S34')),
     'Classroom signage contains destination verification URL'
   );
 
@@ -426,8 +457,8 @@ async function runAllTests() {
   );
 
   // Test 4: Destination Room QR verification URL decoding
-  const roomDestUrl = generateDestinationQrUrl('F1_S34', appBaseUrl);
-  assert(roomDestUrl === `${appBaseUrl}/verify?target=F1_S34&node=F1_S34`, `Destination room URL preserves contract: ${roomDestUrl}`);
+  const roomDestUrl = generateDestinationQrUrl('F2_S34', appBaseUrl);
+  assert(roomDestUrl === `${appBaseUrl}/verify?target=F2_S34&node=F2_S34`, `Destination room URL preserves contract: ${roomDestUrl}`);
 
   const roomPngBuf = await generateQrPngBuffer(roomDestUrl, {
     errorCorrectionLevel: 'M',
@@ -441,7 +472,7 @@ async function runAllTests() {
   );
 
   // Test 5: Verify multiple campus checkpoints decode reliably
-  const testNodeIds = ['GATE_MAIN', 'G_J1', 'G_F16', 'F1_STAIRS', 'F2_LAB'];
+  const testNodeIds = ['GATE_MAIN', 'G_J1', 'F1_F16', 'F1_STAIRS', 'F2_S34'];
   let allDecoded = true;
   for (const nId of testNodeIds) {
     const u = generateEntranceQrUrl(nId, 'https://campuspath.edu');
@@ -523,9 +554,9 @@ async function runAllTests() {
   assert(prodJunctionUrl === 'https://scet-map.vercel.app/?node=G_J1', `Production Junction URL matches contract: ${prodJunctionUrl}`);
 
   // Test 9.11: Classroom Verification URL format on deployed Vercel domain
-  const prodRoomUrl = generateDestinationQrUrl('G_F16', 'https://scet-map.vercel.app');
+  const prodRoomUrl = generateDestinationQrUrl('F1_F16', 'https://scet-map.vercel.app');
   assert(
-    prodRoomUrl === 'https://scet-map.vercel.app/verify?target=G_F16&node=G_F16',
+    prodRoomUrl === 'https://scet-map.vercel.app/verify?target=F1_F16&node=F1_F16',
     `Production Classroom Verification URL matches contract: ${prodRoomUrl}`
   );
 
@@ -541,6 +572,130 @@ async function runAllTests() {
   const decodedProdRoom = await decodeQrFromPngBuffer(prodRoomPngBuf);
   assert(decodedProdRoom?.data === prodRoomUrl, `Decoded classroom verification QR matches exact target & node params: ${decodedProdRoom?.data}`);
   assert(!decodedProdRoom?.data.includes('localhost'), 'Decoded classroom verification QR contains NO localhost reference');
+
+  // ==========================================================================
+  // [Suite 10: i18n EN/HI/MR Dictionary Completeness]
+  // ==========================================================================
+  console.log('\n[Suite 10: i18n EN/HI/MR Dictionary Completeness]');
+  const expectedLangs: Language[] = ['en', 'hi', 'mr'];
+  const requiredI18nKeys = [
+    'welcomeHeader',
+    'appTitle',
+    'appSubtitle',
+    'startNavigation',
+    'checkpointDetected',
+    'selectStart',
+    'searchPlaceholder',
+    'wheelchairFriendly',
+    'scanCheckpoint',
+    'checkpointHint',
+    'onRouteSynced',
+    'offRouteRerouted',
+    'previousStep',
+    'nextStep',
+    'distanceLabel',
+    'estTimeLabel',
+    'guideTitle',
+    'guideWelcome',
+    'guideSelectDest',
+    'guideRouteReady',
+    'guideFollowPath',
+    'guideStairs',
+    'guideLift',
+    'guideContinue',
+    'arrivedHeading',
+    'arrivedMessage',
+    'verifiedDest',
+    'backToHome',
+    'findAnother',
+    'mismatchTitle',
+    'mismatchHint',
+    'speakLabel',
+    'muteLabel',
+  ] as const;
+
+  assert(
+    LANGUAGE_LABELS.en === 'EN' && LANGUAGE_LABELS.hi === 'हिं' && LANGUAGE_LABELS.mr === 'म',
+    'LANGUAGE_LABELS defines EN, हिं, म'
+  );
+  assert(getStoredLanguage() === 'en', 'getStoredLanguage safely defaults to "en" in SSR/Node');
+
+  for (const lang of expectedLangs) {
+    const dict = translations[lang];
+    const missingOrEmpty = requiredI18nKeys.filter(
+      (k) => typeof dict[k] !== 'string' || dict[k].trim().length === 0
+    );
+    assert(
+      missingOrEmpty.length === 0,
+      `i18n "${lang}" dictionary contains all ${requiredI18nKeys.length} non-empty keys`,
+      `Missing/empty: ${missingOrEmpty.join(', ')}`
+    );
+  }
+
+  // ==========================================================================
+  // [Suite 11: Accessible-Only Lift Routing (Floor 0 -> Floor 2)]
+  // ==========================================================================
+  console.log('\n[Suite 11: Accessible-Only Lift Routing]');
+  const accessibleF2Path = shortestPath('GATE_MAIN', 'F2_S34', true);
+  assert(
+    accessibleF2Path.length > 0 &&
+      accessibleF2Path.includes('G_LIFT') &&
+      accessibleF2Path.includes('F1_LIFT') &&
+      accessibleF2Path.includes('F2_LIFT'),
+    'Accessible route (GATE_MAIN -> F2_S34) traverses Ground, First, and Second floor lifts'
+  );
+  assert(
+    !accessibleF2Path.includes('G_STAIRS') &&
+      !accessibleF2Path.includes('F1_STAIRS') &&
+      !accessibleF2Path.includes('F2_STAIRS'),
+    'Accessible route (GATE_MAIN -> F2_S34) strictly excludes all stairs nodes'
+  );
+
+  const accessibleF2Details = buildRouteDetails(accessibleF2Path, nodes, edges);
+  assert(
+    Boolean(
+      accessibleF2Details &&
+        accessibleF2Details.steps.some((s) => s.action === 'lift') &&
+        !accessibleF2Details.steps.some((s) => s.action === 'stairs')
+    ),
+    'Accessible route details generate lift steps and zero stair steps'
+  );
+
+  // ==========================================================================
+  // [Suite 12: Mid-Route Checkpoint Re-Sync Logic]
+  // ==========================================================================
+  console.log('\n[Suite 12: Mid-Route Checkpoint Re-Sync Logic]');
+  const activeRoutePath = shortestPath('GATE_MAIN', 'F1_F16', false);
+  const activeRouteDetails = buildRouteDetails(activeRoutePath, nodes, edges);
+
+  // Case A: On-route checkpoint scanned via QR URL
+  const onRouteScannedId = parseQrPayload('https://scet-map.vercel.app/?node=F1_STAIRS');
+  const onRouteIdx = onRouteScannedId ? activeRoutePath.indexOf(onRouteScannedId) : -1;
+  assert(
+    onRouteScannedId === 'F1_STAIRS' && onRouteIdx > 0,
+    'On-route checkpoint "F1_STAIRS" detected on active path without rerouting'
+  );
+  if (activeRouteDetails && onRouteScannedId) {
+    const syncedStepIdx = activeRouteDetails.steps.findIndex((s) => s.fromNode.id === onRouteScannedId);
+    const syncedStep = syncedStepIdx >= 0 ? activeRouteDetails.steps[syncedStepIdx] : null;
+    assert(
+      syncedStep !== null && syncedStep.fromNode.floor === 1,
+      'On-route checkpoint snaps activeStepIndex and floor to Floor 1'
+    );
+  }
+
+  // Case B: Off-route checkpoint scanned (e.g. G_CORR_WEST is not on GATE_MAIN -> F1_F16 shortest path)
+  const offRouteScannedId = parseQrPayload('G_CORR_WEST');
+  const offRouteIdx = offRouteScannedId ? activeRoutePath.indexOf(offRouteScannedId) : -1;
+  assert(
+    offRouteScannedId === 'G_CORR_WEST' && offRouteIdx === -1,
+    'Off-route checkpoint "G_CORR_WEST" detected as off-route'
+  );
+  const reroutedPath = offRouteScannedId ? shortestPath(offRouteScannedId, 'F1_F16', false) : [];
+  assert(
+    reroutedPath.length > 0 && reroutedPath[0] === 'G_CORR_WEST' && reroutedPath.at(-1) === 'F1_F16',
+    'Off-route checkpoint recalculates shortest path from scanned node to destination'
+  );
 
   // Summary
   console.log('\n====================================================');

@@ -16,11 +16,61 @@ export type CampusDataset = {
   edges: Edge[];
   places: Place[];
   source: 'database' | 'demo';
+  fromOfflineCache?: boolean;
   error?: string;
 };
 
+const OFFLINE_SNAPSHOT_KEY = 'campuspath_graph_snapshot_v1';
+
 // Cached dataset in memory to minimize network churn across component lifecycles
 let memoryCache: CampusDataset | null = null;
+
+function saveOfflineSnapshot(dataset: CampusDataset): void {
+  if (typeof window === 'undefined' || dataset.source !== 'database') return;
+  if (dataset.nodes.length === 0 || dataset.edges.length === 0) return;
+  try {
+    const payload = JSON.stringify({
+      floors: dataset.floors,
+      nodes: dataset.nodes,
+      edges: dataset.edges,
+      places: dataset.places,
+      savedAt: Date.now(),
+    });
+    window.localStorage.setItem(OFFLINE_SNAPSHOT_KEY, payload);
+  } catch {
+    // Ignore storage quota or private browsing errors
+  }
+}
+
+function loadOfflineSnapshot(reason?: string): CampusDataset | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(OFFLINE_SNAPSHOT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<CampusDataset>;
+    if (
+      !Array.isArray(parsed.floors) ||
+      !Array.isArray(parsed.nodes) ||
+      !Array.isArray(parsed.edges) ||
+      !Array.isArray(parsed.places) ||
+      parsed.nodes.length === 0 ||
+      parsed.edges.length === 0
+    ) {
+      return null;
+    }
+    return {
+      floors: parsed.floors,
+      nodes: parsed.nodes,
+      edges: parsed.edges,
+      places: parsed.places,
+      source: 'database',
+      fromOfflineCache: true,
+      error: reason ? `${reason} (Using cached offline snapshot)` : 'Offline mode: using cached campus snapshot.',
+    };
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Fetch campus navigation graph data.
@@ -32,6 +82,11 @@ export async function fetchCampusData(forceRefresh = false): Promise<CampusDatas
   }
 
   const fallbackDemo = (errMsg?: string): CampusDataset => {
+    const cached = loadOfflineSnapshot(errMsg);
+    if (cached) {
+      memoryCache = cached;
+      return cached;
+    }
     const result: CampusDataset = {
       floors: demoFloors,
       nodes: demoNodes,
@@ -41,6 +96,7 @@ export async function fetchCampusData(forceRefresh = false): Promise<CampusDatas
       error: errMsg,
     };
     memoryCache = result;
+    saveOfflineSnapshot(result);
     return result;
   };
 
@@ -118,6 +174,7 @@ export async function fetchCampusData(forceRefresh = false): Promise<CampusDatas
     };
 
     memoryCache = result;
+    saveOfflineSnapshot(result);
     return result;
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);

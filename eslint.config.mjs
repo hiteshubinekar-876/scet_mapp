@@ -16,6 +16,8 @@ const eslintConfig = [
       "out/**",
       "node_modules/**",
       "public/**",
+      "scet map/**",
+      "graphify-out/**",
       "*.d.ts",
     ],
   },

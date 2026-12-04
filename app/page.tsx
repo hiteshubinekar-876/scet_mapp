@@ -1,27 +1,51 @@
 'use client';
 
-import { useState, useEffect, useMemo, Suspense } from 'react';
+import { useState, useEffect, useMemo, useCallback, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import FloorMap from './components/FloorMap';
 import DestinationSearch from './components/DestinationSearch';
 import DirectionsPanel from './components/DirectionsPanel';
 import FloorSelector from './components/FloorSelector';
+import WelcomeScreen from './components/WelcomeScreen';
+import ScetGuide from './components/ScetGuide';
+import Scanner from './components/Scanner';
 import { fetchCampusData, CampusDataset } from '../lib/database';
 import { shortestPath, getNode } from '../lib/graph';
 import { buildRouteDetails } from '../lib/navigation';
 import { parseQrPayload } from '../lib/qr';
+import { useLanguage, LANGUAGE_LABELS, Language } from '../lib/i18n';
+import { useStepEstimator } from '../lib/useStepEstimator';
+
+function formatFloorName(floor: number): string {
+  if (floor === 0) return 'Ground Floor';
+  if (floor === 1) return 'First Floor';
+  if (floor === 2) return 'Second Floor';
+  return `Floor ${floor}`;
+}
 
 function HomeContent() {
   const searchParams = useSearchParams();
+  const { lang, setLang, t } = useLanguage();
   const [dataset, setDataset] = useState<CampusDataset | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [showWelcome, setShowWelcome] = useState(true);
 
   // Navigation State
   const [startId, setStartId] = useState('GATE_MAIN');
-  const [destinationId, setDestinationId] = useState('F1_S34');
+  const [destinationId, setDestinationId] = useState('F2_S34');
   const [accessibleOnly, setAccessibleOnly] = useState(false);
   const [activeFloor, setActiveFloor] = useState(0);
+  const [activeStepIndex, setActiveStepIndex] = useState(0);
+
+  // Mid-Route Checkpoint Scanner & Step Estimator State
+  const [showCheckpointScanner, setShowCheckpointScanner] = useState(false);
+  const [stepEstimatorEnabled, setStepEstimatorEnabled] = useState(false);
+  const stepEstimator = useStepEstimator(stepEstimatorEnabled);
+  const [resyncNotice, setResyncNotice] = useState<{
+    type: 'on-route' | 'off-route' | 'error';
+    message: string;
+  } | null>(null);
 
   // Checkpoint Ingestion & Verification State
   const [checkpointStatus, setCheckpointStatus] = useState<{
@@ -46,6 +70,12 @@ function HomeContent() {
         const rawNode = searchParams.get('node') || searchParams.get('s');
         const rawTo = searchParams.get('to') || searchParams.get('destination');
         const rawAcc = searchParams.get('accessible');
+        const rawView = searchParams.get('view');
+
+        // Bypass welcome screen if QR params or explicit map view param are present
+        if (rawNode || rawTo || rawView === 'map') {
+          setShowWelcome(false);
+        }
 
         if (rawNode) {
           const parsedId = parseQrPayload(rawNode);
@@ -136,6 +166,11 @@ function HomeContent() {
     return Boolean(startNode && destinationNode && startNode.id === destinationNode.id);
   }, [startNode, destinationNode]);
 
+  // Reset active step index when route changes
+  useEffect(() => {
+    setActiveStepIndex(0);
+  }, [startId, destinationId, accessibleOnly]);
+
   // Automatically update active floor tab to match starting floor on route change
   useEffect(() => {
     if (route && route.floorsTraversed.length > 0) {
@@ -145,6 +180,36 @@ function HomeContent() {
     }
   }, [route, activeFloor]);
 
+  // Step change handler synced with automatic floor switching on FloorMap
+  const handleStepChange = useCallback(
+    (nextIndex: number) => {
+      if (!route || route.steps.length === 0) return;
+      const clamped = Math.min(Math.max(nextIndex, 0), route.steps.length - 1);
+      setActiveStepIndex(clamped);
+      const step = route.steps[clamped];
+      if (step) {
+        setActiveFloor(step.toNode.floor);
+      }
+    },
+    [route]
+  );
+
+  // Floor segment click handler synced with FloorMap & step list
+  const handleSelectFloorSegment = useCallback(
+    (floorId: number) => {
+      setActiveFloor(floorId);
+      if (route && route.steps.length > 0) {
+        const firstStepIdx = route.steps.findIndex(
+          (s) => s.toNode.floor === floorId || s.fromNode.floor === floorId
+        );
+        if (firstStepIdx >= 0) {
+          setActiveStepIndex(firstStepIdx);
+        }
+      }
+    },
+    [route]
+  );
+
   // Synchronize active route to localStorage for the destination verification page
   useEffect(() => {
     if (typeof window !== 'undefined' && destinationId) {
@@ -152,6 +217,62 @@ function HomeContent() {
       localStorage.setItem('campuspath_start', startId);
     }
   }, [destinationId, startId]);
+
+  // Mid-route QR Checkpoint Re-Sync Handler
+  const handleCheckpointScan = useCallback(
+    (decodedText: string) => {
+      setShowCheckpointScanner(false);
+      const parsedId = parseQrPayload(decodedText);
+      const scannedNode = parsedId ? getNode(parsedId, nodes) : undefined;
+
+      if (!scannedNode) {
+        setResyncNotice({
+          type: 'error',
+          message: `Unrecognized checkpoint "${parsedId || decodedText}". Please scan a valid campus QR code.`,
+        });
+        return;
+      }
+
+      stepEstimator.reset();
+
+      if (route && path.includes(scannedNode.id)) {
+        // On-route: snap activeStepIndex & activeFloor to this checkpoint
+        let targetStepIdx = 0;
+        if (scannedNode.id === destinationId) {
+          targetStepIdx = Math.max(0, route.steps.length - 1);
+        } else {
+          const nextStepIdx = route.steps.findIndex((s) => s.fromNode.id === scannedNode.id);
+          if (nextStepIdx >= 0) {
+            targetStepIdx = nextStepIdx;
+          } else {
+            const arrivedIdx = route.steps.findIndex((s) => s.toNode.id === scannedNode.id);
+            targetStepIdx = arrivedIdx >= 0 ? arrivedIdx : 0;
+          }
+        }
+        setActiveStepIndex(targetStepIdx);
+        setActiveFloor(scannedNode.floor);
+        setResyncNotice({
+          type: 'on-route',
+          message: `${t.onRouteSynced}: ${scannedNode.name} (${formatFloorName(scannedNode.floor)})`,
+        });
+      } else {
+        // Off-route: recalculate Dijkstra from scanned node
+        setStartId(scannedNode.id);
+        setActiveFloor(scannedNode.floor);
+        setActiveStepIndex(0);
+        setCheckpointStatus({
+          type: 'recognized',
+          nodeId: scannedNode.id,
+          message: `Re-routed from scanned checkpoint: ${scannedNode.name} (Floor ${scannedNode.floor})`,
+        });
+        setResyncNotice({
+          type: 'off-route',
+          message: `${t.offRouteRerouted}: ${scannedNode.name} (${formatFloorName(scannedNode.floor)})`,
+        });
+      }
+    },
+    [nodes, route, path, destinationId, stepEstimator, t]
+  );
 
   if (isLoading) {
     return (
@@ -161,10 +282,10 @@ function HomeContent() {
             <div className="brand-logo-badge">🧭</div>
             <div className="brand-info">
               <div className="brand-title-row">
-                <h1 className="brand-name">CampusPath</h1>
+                <h1 className="brand-name">SCET Mapp</h1>
                 <span className="college-pill">SCET</span>
               </div>
-              <p className="brand-tagline">Suryodaya College of Engineering &amp; Technology</p>
+              <p className="brand-tagline">Suryodaya College of Engineering &amp; Technology, Nagpur</p>
             </div>
           </div>
         </header>
@@ -179,6 +300,23 @@ function HomeContent() {
     );
   }
 
+  if (showWelcome) {
+    return (
+      <main className="app-container">
+        <WelcomeScreen
+          onStartNavigation={() => setShowWelcome(false)}
+          checkpointName={checkpointStatus.type === 'recognized' ? startNode?.name : null}
+          lang={lang}
+          onChangeLang={setLang}
+          t={t}
+        />
+      </main>
+    );
+  }
+
+  const hasValidDistance = Boolean(route && route.totalDistanceMeters > 0);
+  const hasValidTime = Boolean(route && route.estimatedTimeSeconds > 0 && route.estimatedTimeFormatted);
+
   return (
     <main className="app-container">
       {/* Top Header & Branding */}
@@ -187,14 +325,34 @@ function HomeContent() {
           <div className="brand-logo-badge" aria-hidden="true">🧭</div>
           <div className="brand-info">
             <div className="brand-title-row">
-              <h1 className="brand-name">CampusPath</h1>
+              <h1 className="brand-name">SCET Mapp</h1>
               <span className="college-pill">SCET</span>
             </div>
-            <p className="brand-tagline">Suryodaya College of Engineering &amp; Technology</p>
+            <p className="brand-tagline">Suryodaya College of Engineering &amp; Technology, Nagpur</p>
           </div>
         </Link>
 
         <div className="header-badges">
+          <div className="lang-switcher" role="group" aria-label="Language selector">
+            {(['en', 'hi', 'mr'] as Language[]).map((code) => (
+              <button
+                key={code}
+                type="button"
+                className={`lang-pill ${lang === code ? 'active' : ''}`}
+                onClick={() => setLang(code)}
+                aria-pressed={lang === code}
+              >
+                {LANGUAGE_LABELS[code]}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="welcome-reopen-btn"
+            onClick={() => setShowWelcome(true)}
+          >
+            Welcome
+          </button>
           <span className={`badge-source ${dataset?.source === 'demo' ? 'demo' : ''}`}>
             {dataset?.source === 'database' ? '🟢 Supabase Live' : '🟢 Offline Demo Mode'}
           </span>
@@ -305,6 +463,7 @@ function HomeContent() {
                 onChange={(e) => {
                   const selected = e.target.value;
                   setStartId(selected);
+                  setActiveStepIndex(0);
                   const node = getNode(selected, nodes);
                   if (node) {
                     setActiveFloor(node.floor);
@@ -340,15 +499,21 @@ function HomeContent() {
               places={places}
               nodes={nodes}
               selectedNodeId={destinationId}
-              onSelectDestination={(id) => setDestinationId(id)}
+              onSelectDestination={(id) => {
+                setDestinationId(id);
+                setActiveStepIndex(0);
+              }}
             />
 
             {/* Accessibility Toggle */}
-            <label className="accessibility-toggle-row" htmlFor="acc-toggle">
+            <label
+              className={`accessibility-toggle-row ${accessibleOnly ? 'active' : ''}`}
+              htmlFor="acc-toggle"
+            >
               <div className="acc-label-group">
                 <span className="acc-icon" aria-hidden="true">♿</span>
                 <div>
-                  <span className="acc-text-main">Wheelchair Accessible Route</span>
+                  <span className="acc-text-main">{t.wheelchairFriendly}</span>
                   <div className="acc-text-sub">Avoids stairs; strictly routes through elevators &amp; ramps</div>
                 </div>
               </div>
@@ -376,7 +541,7 @@ function HomeContent() {
                   }
                 }}
               >
-                🚀 Start Navigation
+                🚀 {t.startNavigation}
               </button>
             </div>
           </section>
@@ -387,24 +552,136 @@ function HomeContent() {
               <DirectionsPanel
                 route={route}
                 activeFloor={activeFloor}
+                activeStepIndex={activeStepIndex}
                 onSelectFloor={(floorId) => setActiveFloor(floorId)}
+                onStepChange={handleStepChange}
+                t={t}
               />
             </div>
           )}
         </div>
 
-        {/* Right Column: Interactive Floor Map & Route View */}
+        {/* Right Column: SCET Guide Assistant & Interactive Floor Map */}
         <div className="desktop-split-main" id="navigation-view">
+          <ScetGuide
+            steps={route?.steps || []}
+            floorSegments={route?.floorSegments || []}
+            startNode={startNode}
+            targetNode={destinationNode}
+            activeStepIndex={activeStepIndex}
+            selectedFloor={activeFloor}
+            hasRoute={Boolean(route)}
+            isAlreadyAtDestination={isAlreadyAtDestination}
+            totalDistanceMeters={route?.totalDistanceMeters || 0}
+            estimatedTimeFormatted={route?.estimatedTimeFormatted || ''}
+            onStepChange={handleStepChange}
+            onSelectFloor={handleSelectFloorSegment}
+            lang={lang}
+            t={t}
+          />
+
           {route ? (
             <section className="card-panel">
               <div className="card-title-row">
                 <span className="card-step-badge" style={{ backgroundColor: 'var(--color-success-bg)', color: 'var(--color-success-dark)', borderColor: 'var(--color-success-border)' }}>
                   3. Active Walk Route
                 </span>
-                <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--color-brand-navy)' }}>
-                  {route.startNode.name} → {route.destinationNode.name}
-                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="checkpoint-resync-btn"
+                    onClick={() => setShowCheckpointScanner(true)}
+                    title={t.checkpointHint}
+                  >
+                    📷 {t.scanCheckpoint}
+                  </button>
+                  <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--color-brand-navy)' }}>
+                    {route.startNode.name} → {route.destinationNode.name}
+                  </span>
+                </div>
               </div>
+
+              {/* Mid-Route Checkpoint Re-Sync Feedback Banner */}
+              {resyncNotice && (
+                <div
+                  className={`checkpoint-resync-banner ${resyncNotice.type}`}
+                  role="status"
+                  aria-live="polite"
+                >
+                  <span>
+                    {resyncNotice.type === 'on-route'
+                      ? '✅'
+                      : resyncNotice.type === 'off-route'
+                      ? '🔄'
+                      : '⚠️'}{' '}
+                    {resyncNotice.message}
+                  </span>
+                  <button
+                    type="button"
+                    className="checkpoint-resync-dismiss"
+                    onClick={() => setResyncNotice(null)}
+                    aria-label="Dismiss notice"
+                  >
+                    ✕
+                  </button>
+                </div>
+              )}
+
+              {/* Valid-Only Route Distance / Time & Floor Segments Bar */}
+              {(hasValidDistance || hasValidTime || route.floorSegments.length > 0 || stepEstimator.supported) && (
+                <div className="route-overview-strip">
+                  {(hasValidDistance || hasValidTime || stepEstimator.supported) && (
+                    <div className="route-metrics-badges">
+                      {hasValidDistance && (
+                        <span className="route-metric-pill">
+                          📏 {route.totalDistanceMeters}m
+                        </span>
+                      )}
+                      {hasValidTime && (
+                        <span className="route-metric-pill">
+                          ⏱️ {route.estimatedTimeFormatted}
+                        </span>
+                      )}
+                      {stepEstimator.supported && (
+                        <button
+                          type="button"
+                          className={`step-estimator-badge ${stepEstimatorEnabled ? 'active' : ''}`}
+                          onClick={async () => {
+                            if (!stepEstimatorEnabled) {
+                              await stepEstimator.requestPermission();
+                              setStepEstimatorEnabled(true);
+                            } else {
+                              setStepEstimatorEnabled(false);
+                            }
+                          }}
+                          title="Motion step count is estimated between QR checkpoint scans"
+                        >
+                          {stepEstimatorEnabled
+                            ? `👣 ~${stepEstimator.stepsCount} steps (~${stepEstimator.estimatedMeters.toFixed(0)}m est. between QR scans)`
+                            : '👣 Enable Step Estimator (est. between QR scans)'}
+                        </button>
+                      )}
+                    </div>
+                  )}
+                  {route.floorSegments.length > 0 && (
+                    <div className="floor-segments-row" aria-label="Floor-wise route segments">
+                      {route.floorSegments.map((seg, idx) => (
+                        <button
+                          key={`map-seg-${seg.floor}-${idx}`}
+                          type="button"
+                          className={`floor-segment-chip ${seg.floor === activeFloor ? 'active' : ''}`}
+                          onClick={() => handleSelectFloorSegment(seg.floor)}
+                        >
+                          <span>{formatFloorName(seg.floor)}</span>
+                          {seg.distanceMeters > 0 && (
+                            <span className="floor-segment-dist">{seg.distanceMeters}m</span>
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Multi-Floor Selector Tabs */}
               <FloorSelector
@@ -421,22 +698,27 @@ function HomeContent() {
                 path={path}
                 startNodeId={startId}
                 destinationNodeId={destinationId}
+                activeStepNodeId={route.steps[activeStepIndex]?.toNode.id}
                 nodes={nodes}
                 edges={edges}
                 onSelectNode={(nodeId) => {
                   const node = getNode(nodeId, nodes);
                   if (node && (node.type === 'room' || node.type === 'lab' || node.type === 'office')) {
                     setDestinationId(node.id);
+                    setActiveStepIndex(0);
                   }
                 }}
               />
 
-              {/* Mobile View Directions Panel fallback if not on desktop */}
-              <div className="mobile-only-directions" style={{ display: 'none' }}>
+              {/* Mobile View Directions Panel */}
+              <div className="mobile-only-directions" style={{ marginTop: '16px' }}>
                 <DirectionsPanel
                   route={route}
                   activeFloor={activeFloor}
+                  activeStepIndex={activeStepIndex}
                   onSelectFloor={(floorId) => setActiveFloor(floorId)}
+                  onStepChange={handleStepChange}
+                  t={t}
                 />
               </div>
 
@@ -522,10 +804,20 @@ function HomeContent() {
         </div>
       </div>
 
+      {/* Mid-Route Checkpoint QR Scanner Modal */}
+      {showCheckpointScanner && (
+        <Scanner
+          title={t.scanCheckpoint}
+          helperText={t.checkpointHint}
+          onScan={handleCheckpointScan}
+          onClose={() => setShowCheckpointScanner(false)}
+        />
+      )}
+
       {/* Footer & Disclaimer */}
       <footer className="app-footer">
         <p>
-          <strong>CampusPath</strong> · Suryodaya College of Engineering &amp; Technology (SCET).
+          <strong>SCET Mapp</strong> · Suryodaya College of Engineering &amp; Technology, Nagpur.
         </p>
         <p style={{ marginTop: '4px' }}>
           Entrance QR codes open this site directly with your starting checkpoint set. In-app camera scanning is used only at your destination room to verify arrival.
@@ -546,7 +838,7 @@ export default function HomePage() {
       fallback={
         <div className="app-container" style={{ padding: '60px 20px', textAlign: 'center' }}>
           <div className="spinner" style={{ margin: '0 auto 16px auto' }} />
-          <p style={{ fontWeight: 600 }}>Loading SCET CampusPath...</p>
+          <p style={{ fontWeight: 600 }}>Loading SCET Mapp...</p>
         </div>
       }
     >

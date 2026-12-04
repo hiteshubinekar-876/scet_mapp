@@ -1,8 +1,10 @@
 # PROGRESS — CampusPath (SCET Smart Indoor Navigation System)
 
 ## Current status
-**Stage:** Vercel Production QR Deployment & Signage Export Complete (`https://scetmapp.vercel.app`).
-All 24/24 campus QR codes have been successfully generated and verified for the production deployment at `https://scetmapp.vercel.app`. High-resolution PNGs (600x600, error correction level M, 4-module quiet zone) and vector SVGs have been exported alongside `public/qr-codes/manifest.json`. Every entrance checkpoint directly opens `https://scetmapp.vercel.app/?node=<nodeId>`, and every destination verification sign points to `https://scetmapp.vercel.app/verify?target=<targetId>&node=<nodeId>`. Automated regression test suite (101/101 passed) and Next.js production build pass cleanly with 0 errors.
+**Stage:** SCET Blueprint Map Redesign, 65-Node Graph Alignment & Directional Tracking Complete.
+All Phase 2–5, Report §6.3/§7.1, and Academic Building Floor Plan blueprint updates have landed and passed verification (`npm run build`, `npm run lint`, and `npm test` **126/126 PASSED**).
+- `lib/graph.ts`: Aligned 65 nodes across Ground Floor (Entry Gate, Bappa Murti atrium, Library, Canteen, Book Shop, Labs), First Floor (Civil Engg F-16..F-28), and Second Floor (S-19..S-44) with legacy QR aliases (`G_F16`, `F1_S34`, `F2_LAB`, etc.) preserved in `NODE_ALIASES`.
+- `app/components/FloorMap.tsx`: Redesigned architectural SVGs per floor with color-coded category blocks, dynamic red directional route arrows, animated `"You Are Here"` radar pulse ring, compass rose, and category legend.
 
 ---
 

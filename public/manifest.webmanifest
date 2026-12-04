@@ -1,0 +1,18 @@
+{
+  "name": "SCET Mapp — CampusPath Indoor Navigation",
+  "short_name": "SCET Mapp",
+  "description": "QR-assisted indoor campus navigation for Suryodaya College of Engineering & Technology, Nagpur.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1e3a8a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/qr-entrance-gate.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

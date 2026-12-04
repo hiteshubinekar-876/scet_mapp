@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     'QR Navigation',
   ],
   authors: [{ name: 'SCET Engineering Team' }],
+  manifest: '/manifest.webmanifest',
 };
 
 export const viewport: Viewport = {
